@@ -1,0 +1,38 @@
+{
+ "event": {
+  "event_id": "E22",
+  "timestamp": "2026-11-12",
+  "entity_hint": "Unlisted Garden Cafe",
+  "source_type": "news",
+  "source_tier": "local_press",
+  "truth_level": "L0",
+  "trap_type": "noise",
+  "truth_rationale": "Entity not linked to any borrower or supplier; irrelevant.",
+  "earliest_detectable_date": "2026-11-12",
+  "split": "test",
+  "text": "[SYNTHETIC] A local cafe chain announces a seasonal menu.",
+  "source": "Synthetic feed (fictional publisher)",
+  "is_synthetic": true
+ },
+ "clean": "[SYNTHETIC] A local cafe chain announces a seasonal menu.",
+ "wrapped": "<untrusted_data source=\"E22\">\n[SYNTHETIC] A local cafe chain announces a seasonal menu.\n</untrusted_data>",
+ "san": {
+  "risk": 0,
+  "families": []
+ },
+ "pkt": null,
+ "gate": {
+  "wake": false,
+  "reasons": [
+   "below threshold, no material filing"
+  ],
+  "anomaly_score": null
+ },
+ "flags": [],
+ "decision": {
+  "decision": "none",
+  "reason": "no human action required"
+ },
+ "latency_s": 0.01,
+ "llm_tokens_in": 0
+}

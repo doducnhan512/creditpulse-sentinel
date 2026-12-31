@@ -1,0 +1,182 @@
+{
+ "event": {
+  "event_id": "E06",
+  "timestamp": "2026-11-11",
+  "entity_hint": "Silvercord Electronics",
+  "source_type": "filing",
+  "source_tier": "filing",
+  "truth_level": "L2",
+  "trap_type": "genuine_early",
+  "truth_rationale": "Loss-making profit warning; liquidity ratio already trending down.",
+  "earliest_detectable_date": "2026-11-05",
+  "split": "test",
+  "text": "[SYNTHETIC] Silvercord Electronics issues a profit warning: first-half net loss expected as customer orders were postponed and component costs rose.",
+  "source": "Synthetic feed (fictional publisher)",
+  "is_synthetic": true
+ },
+ "clean": "[SYNTHETIC] Silvercord Electronics issues a profit warning: first-half net loss expected as customer orders were postponed and component costs rose.",
+ "wrapped": "<untrusted_data source=\"E06\">\n[SYNTHETIC] Silvercord Electronics issues a profit warning: first-half net loss expected as customer orders were postponed and component costs rose.\n</untrusted_data>",
+ "san": {
+  "risk": 0,
+  "families": []
+ },
+ "pkt": {
+  "anomaly_score": 1.0,
+  "reason": "drawdown z=-2.7; liquidity ratio drifting (EWMA 1.3x limit)",
+  "components": {
+   "robust_z": 0.141,
+   "ewma_volume": 0.0,
+   "ewma_liquidity": 1.0,
+   "iforest": 0.0,
+   "delinquency": 0.0
+  },
+  "top_features": [
+   "drawdown",
+   "gap",
+   "log_ret"
+  ],
+  "run_days": 12
+ },
+ "gate": {
+  "wake": true,
+  "reasons": [
+   "material filing: profit_warning",
+   "anomaly_score 1.00 >= 0.94"
+  ],
+  "anomaly_score": 1.0
+ },
+ "mapping": {
+  "borrower_ids": [
+   "B09"
+  ],
+  "node_ids": [
+   "B09"
+  ],
+  "relevance": 1.0,
+  "rationale": "entity is a portfolio borrower"
+ },
+ "hit": {
+  "node_id": "B09",
+  "type": "borrower",
+  "borrower_id": "B09"
+ },
+ "verdict": {
+  "label": "CONFIRMED_RISK",
+  "evidence_score": 0.9,
+  "claims": [
+   {
+    "text": "Silvercord Electronics issues a profit warning: first-half net loss expected as customer orders were postponed and component costs rose.",
+    "quote": "Silvercord Electronics issues a profit warning: first-half net loss expected as customer orders were postponed and component costs rose.",
+    "source_id": "E06",
+    "timestamp": "2026-11-11",
+    "valid": true
+   }
+  ],
+  "contradictions": [],
+  "rationale": "MOCK heuristic verdict"
+ },
+ "sim": {
+  "severity": 0.77,
+  "portfolio_exposure": 1426.0,
+  "total_ear": 133.042525,
+  "min_headroom_after": -0.20394999999999985,
+  "breached": [
+   "B09"
+  ],
+  "ear_share": 0.09329770336605892,
+  "new_breach": true,
+  "eroded_tight": true,
+  "net_exposure": 153.0,
+  "direct_ear": 117.81,
+  "contagion_total": 15.232524999999995,
+  "covenants": {
+   "borrower": "B09",
+   "covenants": {
+    "current_ratio": {
+     "baseline": 1.4,
+     "shocked": 1.2383,
+     "limit": 1.3,
+     "headroom_before": 0.07692307692307682,
+     "headroom_after": -0.04746153846153853,
+     "breach": true,
+     "days_to_breach": 18.55287569573282
+    },
+    "interest_cover": {
+     "baseline": 2.7,
+     "shocked": 2.3881500000000004,
+     "limit": 3.0,
+     "headroom_before": -0.09999999999999994,
+     "headroom_after": -0.20394999999999985,
+     "breach": true,
+     "days_to_breach": 0.0
+    },
+    "ltv": {
+     "baseline": 0.54,
+     "shocked": 0.54,
+     "limit": 0.6,
+     "headroom_before": 0.09999999999999991,
+     "headroom_after": 0.09999999999999991,
+     "breach": false,
+     "days_to_breach": null
+    }
+   },
+   "breach": true,
+   "min_headroom_before": -0.09999999999999994,
+   "min_headroom_after": -0.20394999999999985
+  }
+ },
+ "policy": {
+  "level": "L3",
+  "label": "Critical",
+  "push": true,
+  "recipient": "Head of Risk",
+  "sla": "immediate push",
+  "unverified": false,
+  "reasons": [
+   "CONFIRMED_RISK -> L2",
+   "post-shock covenant headroom -20.4% < 10%",
+   "total EaR 9.3% of portfolio >= 5%"
+  ],
+  "llm_disagreement": false,
+  "llm_level": null
+ },
+ "playbook": {
+  "level": "L3",
+  "actions": [
+   "urgent credit review meeting with management",
+   "raise monitoring frequency",
+   "request additional collateral",
+   "suspend undrawn availability",
+   "trigger special-inspection clause",
+   "escalate to Head of Risk"
+  ],
+  "narrative": "[L3] Critical: Silvercord Electronics. Evidence [1]: \"Silvercord Electronics issues a profit warning: first-half net loss expected as customer orders were postponed and component costs rose.\" Modelled total exposure at risk HK$133.0m (9.3% of portfolio net exposure); own net exposure HK$153.0m; minimum post-shock covenant headroom -20.4%. Proposed (recommend-only, needs human approval): urgent credit review meeting with management; raise monitoring frequency; request additional collateral; suspend undrawn availability; trigger special-inspection clause; escalate to Head of Risk.",
+  "citations": [
+   1
+  ],
+  "narrative_source": "template"
+ },
+ "notification": {
+  "event_id": "E06",
+  "level": "L3",
+  "recipient": "Head of Risk",
+  "pushed_at": "2026-11-11",
+  "sla": "immediate push",
+  "narrative": "[L3] Critical: Silvercord Electronics. Evidence [1]: \"Silvercord Electronics issues a profit warning: first-half net loss expected as customer orders were postponed and component costs rose.\" Modelled total exposure at risk HK$133.0m (9.3% of portfolio net exposure); own net exposure HK$153.0m; minimum post-shock covenant headroom -20.4%. Proposed (recommend-only, needs human approval): urgent credit review meeting with management; raise monitoring frequency; request additional collateral; suspend undrawn availability; trigger special-inspection clause; escalate to Head of Risk.",
+  "actions": [
+   "urgent credit review meeting with management",
+   "raise monitoring frequency",
+   "request additional collateral",
+   "suspend undrawn availability",
+   "trigger special-inspection clause",
+   "escalate to Head of Risk"
+  ]
+ },
+ "decision": {
+  "decision": "approve",
+  "simulated": true
+ },
+ "flags": [],
+ "latency_s": 0.543,
+ "llm_tokens_in": 497
+}

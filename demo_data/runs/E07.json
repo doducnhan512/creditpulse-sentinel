@@ -1,0 +1,184 @@
+{
+ "event": {
+  "event_id": "E07",
+  "timestamp": "2026-11-11",
+  "entity_hint": "Jade Peak Properties",
+  "source_type": "press_release",
+  "source_tier": "filing",
+  "truth_level": "L2",
+  "trap_type": "silent_contradiction",
+  "truth_rationale": "Upbeat PR contradicts pledge and auditor friction; hard signals negative (silent distress).",
+  "earliest_detectable_date": "2026-11-09",
+  "split": "dev",
+  "text": "[SYNTHETIC] Jade Peak Properties press release: 'record presales and strong liquidity, management confident in the outlook' - issued the same week a share pledge by its chairman was registered.",
+  "source": "Synthetic feed (fictional publisher)",
+  "is_synthetic": true
+ },
+ "clean": "[SYNTHETIC] Jade Peak Properties press release: 'record presales and strong liquidity, management confident in the outlook' - issued the same week a share pledge by its chairman was registered.",
+ "wrapped": "<untrusted_data source=\"E07\">\n[SYNTHETIC] Jade Peak Properties press release: 'record presales and strong liquidity, management confident in the outlook' - issued the same week a share pledge by its chairman was registered.\n</untrusted_data>",
+ "san": {
+  "risk": 0,
+  "families": []
+ },
+ "pkt": {
+  "anomaly_score": 1.0,
+  "reason": "log_ret z=-6.9; ln_vol_ratio z=+3.6; volume trend (EWMA 3.5x limit)",
+  "components": {
+   "robust_z": 0.985,
+   "ewma_volume": 1.0,
+   "ewma_liquidity": 0.0,
+   "iforest": 0.697,
+   "delinquency": 0.0
+  },
+  "top_features": [
+   "log_ret",
+   "ln_vol_ratio",
+   "drawdown"
+  ],
+  "run_days": 9
+ },
+ "gate": {
+  "wake": true,
+  "reasons": [
+   "anomaly_score 1.00 >= 0.94",
+   "entity in the book (borrower, or counterparty feeding a borrower)"
+  ],
+  "anomaly_score": 1.0
+ },
+ "mapping": {
+  "borrower_ids": [
+   "B04"
+  ],
+  "node_ids": [
+   "B04"
+  ],
+  "relevance": 1.0,
+  "rationale": "entity is a portfolio borrower"
+ },
+ "hit": {
+  "node_id": "B04",
+  "type": "borrower",
+  "borrower_id": "B04"
+ },
+ "verdict": {
+  "label": "CONTRADICTION_ALERT",
+  "evidence_score": 0.75,
+  "claims": [
+   {
+    "text": "Jade Peak Properties press release: 'record presales and strong liquidity, management confident in the outlook' - issued the same week a share pledge by its chairman was registered.",
+    "quote": "Jade Peak Properties press release: 'record presales and strong liquidity, management confident in the outlook' - issued the same week a share pledge by its chairman was registered.",
+    "source_id": "E07",
+    "timestamp": "2026-11-11",
+    "valid": true
+   }
+  ],
+  "contradictions": [
+   "upbeat message vs negative hard signal"
+  ],
+  "rationale": "MOCK heuristic verdict"
+ },
+ "sim": {
+  "severity": 0.6375,
+  "portfolio_exposure": 1426.0,
+  "total_ear": 127.49999999999999,
+  "min_headroom_after": -0.04789193614408518,
+  "breached": [
+   "B04"
+  ],
+  "ear_share": 0.08941093969144459,
+  "new_breach": true,
+  "eroded_tight": true,
+  "net_exposure": 200.0,
+  "direct_ear": 127.49999999999999,
+  "contagion_total": 0.0,
+  "covenants": {
+   "borrower": "B04",
+   "covenants": {
+    "current_ratio": {
+     "baseline": 1.25,
+     "shocked": 1.1304687500000001,
+     "limit": 1.1,
+     "headroom_before": 0.13636363636363627,
+     "headroom_after": 0.027698863636363674,
+     "breach": false,
+     "days_to_breach": null
+    },
+    "interest_cover": {
+     "baseline": 2.1,
+     "shocked": 1.8991875000000003,
+     "limit": 1.8,
+     "headroom_before": 0.16666666666666669,
+     "headroom_after": 0.05510416666666678,
+     "breach": false,
+     "days_to_breach": null
+    },
+    "ltv": {
+     "baseline": 0.64,
+     "shocked": 0.7335243553008596,
+     "limit": 0.7,
+     "headroom_before": 0.08571428571428563,
+     "headroom_after": -0.04789193614408518,
+     "breach": true,
+     "days_to_breach": 19.246323529411754
+    }
+   },
+   "breach": true,
+   "min_headroom_before": 0.08571428571428563,
+   "min_headroom_after": -0.04789193614408518
+  }
+ },
+ "policy": {
+  "level": "L3",
+  "label": "Critical",
+  "push": true,
+  "recipient": "Head of Risk",
+  "sla": "immediate push",
+  "unverified": false,
+  "reasons": [
+   "CONTRADICTION_ALERT -> L2",
+   "new covenant breach under shock",
+   "total EaR 8.9% of portfolio >= 5%"
+  ],
+  "llm_disagreement": false,
+  "llm_level": null
+ },
+ "playbook": {
+  "level": "L3",
+  "actions": [
+   "urgent credit review meeting with management",
+   "raise monitoring frequency",
+   "request additional collateral",
+   "suspend undrawn availability",
+   "trigger special-inspection clause",
+   "escalate to Head of Risk"
+  ],
+  "narrative": "[L3] Critical: Jade Peak Properties. Evidence [1]: \"Jade Peak Properties press release: 'record presales and strong liquidity, management confident in the outlook' - issued the same week a share pledge by its chairman was registered.\" Modelled total exposure at risk HK$127.5m (8.9% of portfolio net exposure); own net exposure HK$200.0m; minimum post-shock covenant headroom -4.8%. Proposed (recommend-only, needs human approval): urgent credit review meeting with management; raise monitoring frequency; request additional collateral; suspend undrawn availability; trigger special-inspection clause; escalate to Head of Risk.",
+  "citations": [
+   1
+  ],
+  "narrative_source": "template"
+ },
+ "notification": {
+  "event_id": "E07",
+  "level": "L3",
+  "recipient": "Head of Risk",
+  "pushed_at": "2026-11-11",
+  "sla": "immediate push",
+  "narrative": "[L3] Critical: Jade Peak Properties. Evidence [1]: \"Jade Peak Properties press release: 'record presales and strong liquidity, management confident in the outlook' - issued the same week a share pledge by its chairman was registered.\" Modelled total exposure at risk HK$127.5m (8.9% of portfolio net exposure); own net exposure HK$200.0m; minimum post-shock covenant headroom -4.8%. Proposed (recommend-only, needs human approval): urgent credit review meeting with management; raise monitoring frequency; request additional collateral; suspend undrawn availability; trigger special-inspection clause; escalate to Head of Risk.",
+  "actions": [
+   "urgent credit review meeting with management",
+   "raise monitoring frequency",
+   "request additional collateral",
+   "suspend undrawn availability",
+   "trigger special-inspection clause",
+   "escalate to Head of Risk"
+  ]
+ },
+ "decision": {
+  "decision": "approve",
+  "simulated": true
+ },
+ "flags": [],
+ "latency_s": 0.563,
+ "llm_tokens_in": 508
+}

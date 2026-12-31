@@ -1,0 +1,291 @@
+{
+ "event": {
+  "event_id": "E18",
+  "timestamp": "2026-11-12",
+  "entity_hint": "Anchor Port Supplies",
+  "source_type": "news",
+  "source_tier": "wire",
+  "truth_level": "L2",
+  "trap_type": "contagion",
+  "truth_rationale": "Key supplier fire halts production; downstream borrowers affected.",
+  "earliest_detectable_date": "2026-11-12",
+  "split": "dev",
+  "text": "[SYNTHETIC] Anchor Port Supplies halts production at its main plant after a fire; deliveries to customers are suspended for at least three weeks.",
+  "source": "Synthetic feed (fictional publisher)",
+  "is_synthetic": true
+ },
+ "clean": "[SYNTHETIC] Anchor Port Supplies halts production at its main plant after a fire; deliveries to customers are suspended for at least three weeks.",
+ "wrapped": "<untrusted_data source=\"E18\">\n[SYNTHETIC] Anchor Port Supplies halts production at its main plant after a fire; deliveries to customers are suspended for at least three weeks.\n</untrusted_data>",
+ "san": {
+  "risk": 0,
+  "families": []
+ },
+ "pkt": null,
+ "gate": {
+  "wake": true,
+  "reasons": [
+   "entity in the book (borrower, or counterparty feeding a borrower)"
+  ],
+  "anomaly_score": null
+ },
+ "mapping": {
+  "borrower_ids": [
+   "B02",
+   "B01"
+  ],
+  "node_ids": [
+   "S02"
+  ],
+  "relevance": 0.8,
+  "rationale": "counterparty feeding borrowers B02, B01"
+ },
+ "hit": {
+  "node_id": "S02",
+  "type": "counterparty",
+  "borrower_id": null
+ },
+ "verdict": {
+  "label": "CONFIRMED_RISK",
+  "evidence_score": 0.8,
+  "claims": [
+   {
+    "text": "Anchor Port Supplies halts production at its main plant after a fire; deliveries to customers are suspended for at least three weeks.",
+    "quote": "Anchor Port Supplies halts production at its main plant after a fire; deliveries to customers are suspended for at least three weeks.",
+    "source_id": "E18",
+    "timestamp": "2026-11-12",
+    "valid": true
+   }
+  ],
+  "contradictions": [],
+  "rationale": "MOCK heuristic verdict"
+ },
+ "sim": {
+  "severity": 0.54,
+  "portfolio_exposure": 1426.0,
+  "total_ear": 57.07711091430001,
+  "min_headroom_after": -0.08762499999999988,
+  "breached": [
+   "B02"
+  ],
+  "ear_share": 0.04002602448408135,
+  "new_breach": true,
+  "eroded_tight": true,
+  "whatif": {
+   "supplier": "S02",
+   "outage_days": 16.200000000000003,
+   "price_drop_pct": 0.0,
+   "revenue_drop": {
+    "B02": 0.18900000000000003,
+    "B01": 0.13500000000000004
+   },
+   "covenants": {
+    "B01": {
+     "borrower": "B01",
+     "covenants": {
+      "current_ratio": {
+       "baseline": 1.5,
+       "shocked": 1.2974999999999999,
+       "limit": 1.2,
+       "headroom_before": 0.25000000000000006,
+       "headroom_after": 0.08124999999999993,
+       "breach": false,
+       "days_to_breach": null
+      },
+      "interest_cover": {
+       "baseline": 3.2,
+       "shocked": 2.7680000000000002,
+       "limit": 2.0,
+       "headroom_before": 0.6000000000000001,
+       "headroom_after": 0.3840000000000001,
+       "breach": false,
+       "days_to_breach": null
+      },
+      "ltv": {
+       "baseline": 0.55,
+       "shocked": 0.55,
+       "limit": 0.7,
+       "headroom_before": 0.21428571428571416,
+       "headroom_after": 0.21428571428571416,
+       "breach": false,
+       "days_to_breach": null
+      }
+     },
+     "breach": false,
+     "min_headroom_before": 0.21428571428571416,
+     "min_headroom_after": 0.08124999999999993
+    },
+    "B02": {
+     "borrower": "B02",
+     "covenants": {
+      "current_ratio": {
+       "baseline": 1.35,
+       "shocked": 1.09485,
+       "limit": 1.2,
+       "headroom_before": 0.1250000000000001,
+       "headroom_after": -0.08762499999999988,
+       "breach": true,
+       "days_to_breach": 17.636684303350986
+      },
+      "interest_cover": {
+       "baseline": 3.0,
+       "shocked": 2.433,
+       "limit": 2.5,
+       "headroom_before": 0.2,
+       "headroom_after": -0.026800000000000067,
+       "breach": true,
+       "days_to_breach": 26.45502645502645
+      },
+      "ltv": {
+       "baseline": 0.6,
+       "shocked": 0.6,
+       "limit": 0.65,
+       "headroom_before": 0.07692307692307698,
+       "headroom_after": 0.07692307692307698,
+       "breach": false,
+       "days_to_breach": null
+      }
+     },
+     "breach": true,
+     "min_headroom_before": 0.07692307692307698,
+     "min_headroom_after": -0.08762499999999988
+    }
+   },
+   "contagion": {
+    "source": "S02",
+    "severity": 0.5400000000000001,
+    "per_node": {
+     "B02": {
+      "stress": 0.18900000000000006,
+      "ear": 42.52500000000001,
+      "paths": [
+       {
+        "path": [
+         "S02",
+         "B02"
+        ],
+        "stress": 0.18900000000000003
+       }
+      ]
+     },
+     "B01": {
+      "stress": 0.15216592500000004,
+      "ear": 12.173274000000003,
+      "paths": [
+       {
+        "path": [
+         "S02",
+         "B02",
+         "B01"
+        ],
+        "stress": 0.019845000000000005
+       },
+       {
+        "path": [
+         "S02",
+         "B01"
+        ],
+        "stress": 0.13500000000000004
+       }
+      ]
+     },
+     "B06": {
+      "stress": 0.02162579012999999,
+      "ear": 2.378836914299999,
+      "paths": [
+       {
+        "path": [
+         "S02",
+         "B02",
+         "B01",
+         "B06"
+        ],
+        "stress": 0.002778300000000001
+       },
+       {
+        "path": [
+         "S02",
+         "B01",
+         "B06"
+        ],
+        "stress": 0.018900000000000007
+       }
+      ]
+     },
+     "S13": {
+      "stress": 0.002646000000000037,
+      "ear": 0.0,
+      "paths": [
+       {
+        "path": [
+         "S02",
+         "B01",
+         "B06",
+         "S13"
+        ],
+        "stress": 0.002646000000000001
+       }
+      ]
+     }
+    },
+    "total_ear": 57.07711091430001
+   },
+   "total_ear": 57.07711091430001,
+   "breached": [
+    "B02"
+   ]
+  }
+ },
+ "policy": {
+  "level": "L3",
+  "label": "Critical",
+  "push": true,
+  "recipient": "Head of Risk",
+  "sla": "immediate push",
+  "unverified": false,
+  "reasons": [
+   "CONFIRMED_RISK -> L2",
+   "new covenant breach under shock"
+  ],
+  "llm_disagreement": false,
+  "llm_level": null
+ },
+ "playbook": {
+  "level": "L3",
+  "actions": [
+   "urgent credit review meeting with management",
+   "raise monitoring frequency",
+   "request additional collateral",
+   "suspend undrawn availability",
+   "trigger special-inspection clause",
+   "escalate to Head of Risk"
+  ],
+  "narrative": "[L3] Critical: Anchor Port Supplies. Evidence [1]: \"Anchor Port Supplies halts production at its main plant after a fire; deliveries to customers are suspended for at least three weeks.\" Modelled total exposure at risk HK$57.1m (4.0% of portfolio net exposure); minimum post-shock covenant headroom -8.8%. Proposed (recommend-only, needs human approval): urgent credit review meeting with management; raise monitoring frequency; request additional collateral; suspend undrawn availability; trigger special-inspection clause; escalate to Head of Risk.",
+  "citations": [
+   1
+  ],
+  "narrative_source": "template"
+ },
+ "notification": {
+  "event_id": "E18",
+  "level": "L3",
+  "recipient": "Head of Risk",
+  "pushed_at": "2026-11-12",
+  "sla": "immediate push",
+  "narrative": "[L3] Critical: Anchor Port Supplies. Evidence [1]: \"Anchor Port Supplies halts production at its main plant after a fire; deliveries to customers are suspended for at least three weeks.\" Modelled total exposure at risk HK$57.1m (4.0% of portfolio net exposure); minimum post-shock covenant headroom -8.8%. Proposed (recommend-only, needs human approval): urgent credit review meeting with management; raise monitoring frequency; request additional collateral; suspend undrawn availability; trigger special-inspection clause; escalate to Head of Risk.",
+  "actions": [
+   "urgent credit review meeting with management",
+   "raise monitoring frequency",
+   "request additional collateral",
+   "suspend undrawn availability",
+   "trigger special-inspection clause",
+   "escalate to Head of Risk"
+  ]
+ },
+ "decision": {
+  "decision": "approve",
+  "simulated": true
+ },
+ "flags": [],
+ "latency_s": 0.053,
+ "llm_tokens_in": 442
+}

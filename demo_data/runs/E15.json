@@ -1,0 +1,107 @@
+{
+ "event": {
+  "event_id": "E15",
+  "timestamp": "2026-11-14",
+  "entity_hint": "Kwun Tong Components",
+  "source_type": "news",
+  "source_tier": "wire",
+  "truth_level": "L0",
+  "trap_type": "false_positive_trap",
+  "truth_rationale": "Market-wide selloff; idiosyncratic signal absent.",
+  "earliest_detectable_date": "2026-11-14",
+  "split": "test",
+  "text": "[SYNTHETIC] Shares of Kwun Tong Components fell 8% intraday as the broader market sold off on global rate worries; peers fell by similar amounts.",
+  "source": "Synthetic feed (fictional publisher)",
+  "is_synthetic": true
+ },
+ "clean": "[SYNTHETIC] Shares of Kwun Tong Components fell 8% intraday as the broader market sold off on global rate worries; peers fell by similar amounts.",
+ "wrapped": "<untrusted_data source=\"E15\">\n[SYNTHETIC] Shares of Kwun Tong Components fell 8% intraday as the broader market sold off on global rate worries; peers fell by similar amounts.\n</untrusted_data>",
+ "san": {
+  "risk": 0,
+  "families": []
+ },
+ "pkt": {
+  "anomaly_score": 0.0,
+  "reason": "within normal range",
+  "components": {
+   "robust_z": 0.0,
+   "ewma_volume": 0.0,
+   "ewma_liquidity": 0.0,
+   "iforest": 0.0,
+   "delinquency": 0.0
+  },
+  "top_features": [
+   "gap",
+   "ln_vol_ratio",
+   "drawdown"
+  ],
+  "run_days": 0
+ },
+ "gate": {
+  "wake": true,
+  "reasons": [
+   "entity in the book (borrower, or counterparty feeding a borrower)"
+  ],
+  "anomaly_score": 0.0
+ },
+ "mapping": {
+  "borrower_ids": [
+   "B03"
+  ],
+  "node_ids": [
+   "B03"
+  ],
+  "relevance": 1.0,
+  "rationale": "entity is a portfolio borrower"
+ },
+ "hit": {
+  "node_id": "B03",
+  "type": "borrower",
+  "borrower_id": "B03"
+ },
+ "verdict": {
+  "label": "NOISE",
+  "evidence_score": 0.1,
+  "claims": [],
+  "contradictions": [],
+  "rationale": "MOCK heuristic verdict"
+ },
+ "sim": {
+  "severity": 0.0,
+  "portfolio_exposure": 1426.0,
+  "total_ear": 0.0,
+  "min_headroom_after": null,
+  "breached": [],
+  "ear_share": 0.0,
+  "new_breach": false,
+  "eroded_tight": false
+ },
+ "policy": {
+  "level": "L0",
+  "label": "Noise",
+  "push": false,
+  "recipient": null,
+  "sla": "logged only",
+  "unverified": false,
+  "reasons": [
+   "NOISE -> logged, no alert"
+  ],
+  "llm_disagreement": false,
+  "llm_level": null
+ },
+ "playbook": {
+  "level": "L0",
+  "actions": [],
+  "narrative": "[L0] Noise: Kwun Tong Components. No action proposed.",
+  "citations": [],
+  "narrative_source": "template"
+ },
+ "notification": null,
+ "decision": {
+  "decision": "none",
+  "reason": "no human action required at this level"
+ },
+ "flags": [],
+ "latency_s": 0.583,
+ "llm_tokens_in": 482
+}

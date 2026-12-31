@@ -1,0 +1,7 @@
+{
+ "gate_threshold": 0.941,
+ "method": "95% quantile of anomaly_score on calm background days 60-69, B06 excluded",
+ "n_background_samples": 90,
+ "background_pass_through": 0.056,
+ "background_score_max": 1.0
+}

@@ -1,0 +1,312 @@
+{
+ "nodes": [
+  {
+   "id": "B01",
+   "name": "Pearl Delta Logistics",
+   "type": "borrower"
+  },
+  {
+   "id": "B02",
+   "name": "Harbourline Steel",
+   "type": "borrower"
+  },
+  {
+   "id": "B03",
+   "name": "Kwun Tong Components",
+   "type": "borrower"
+  },
+  {
+   "id": "B04",
+   "name": "Jade Peak Properties",
+   "type": "borrower"
+  },
+  {
+   "id": "B05",
+   "name": "Lantau Appliances",
+   "type": "borrower"
+  },
+  {
+   "id": "B06",
+   "name": "Bauhinia Foods",
+   "type": "borrower"
+  },
+  {
+   "id": "B07",
+   "name": "Tsing Yi Chemicals",
+   "type": "borrower"
+  },
+  {
+   "id": "B08",
+   "name": "Greater Bay Textiles",
+   "type": "borrower"
+  },
+  {
+   "id": "B09",
+   "name": "Silvercord Electronics",
+   "type": "borrower"
+  },
+  {
+   "id": "B10",
+   "name": "Victoria Retail Group",
+   "type": "borrower"
+  },
+  {
+   "id": "S01",
+   "name": "Sinoforge Metals",
+   "type": "counterparty"
+  },
+  {
+   "id": "S02",
+   "name": "Anchor Port Supplies",
+   "type": "counterparty"
+  },
+  {
+   "id": "S03",
+   "name": "Rosewood Chemicals Trading",
+   "type": "counterparty"
+  },
+  {
+   "id": "S04",
+   "name": "Pacific Resin Co",
+   "type": "counterparty"
+  },
+  {
+   "id": "S05",
+   "name": "Orchard Grain Traders",
+   "type": "counterparty"
+  },
+  {
+   "id": "S06",
+   "name": "Nova Packaging",
+   "type": "counterparty"
+  },
+  {
+   "id": "S07",
+   "name": "Delta Freight Agents",
+   "type": "counterparty"
+  },
+  {
+   "id": "S08",
+   "name": "Redwood Plastics",
+   "type": "counterparty"
+  },
+  {
+   "id": "S09",
+   "name": "Summit Alloys",
+   "type": "counterparty"
+  },
+  {
+   "id": "S10",
+   "name": "Crescent Chips",
+   "type": "counterparty"
+  },
+  {
+   "id": "S11",
+   "name": "Harbor Fuel Co",
+   "type": "counterparty"
+  },
+  {
+   "id": "S12",
+   "name": "Ironbridge Coke",
+   "type": "counterparty"
+  },
+  {
+   "id": "S13",
+   "name": "Golden Mile Wholesale",
+   "type": "counterparty"
+  },
+  {
+   "id": "S14",
+   "name": "Cotton Source Ltd",
+   "type": "counterparty"
+  },
+  {
+   "id": "S15",
+   "name": "Skyline Cement",
+   "type": "counterparty"
+  },
+  {
+   "id": "S16",
+   "name": "Maple Moulds",
+   "type": "counterparty"
+  }
+ ],
+ "edges": [
+  {
+   "source": "S01",
+   "target": "B03",
+   "dependency_share": 0.45,
+   "tenor_months": 24,
+   "substitutability": 0.3
+  },
+  {
+   "source": "B03",
+   "target": "B05",
+   "dependency_share": 0.3,
+   "tenor_months": 12,
+   "substitutability": 0.5
+  },
+  {
+   "source": "B05",
+   "target": "B09",
+   "dependency_share": 0.2,
+   "tenor_months": 12,
+   "substitutability": 0.6
+  },
+  {
+   "source": "S02",
+   "target": "B02",
+   "dependency_share": 0.35,
+   "tenor_months": 18,
+   "substitutability": 0.4
+  },
+  {
+   "source": "S02",
+   "target": "B01",
+   "dependency_share": 0.25,
+   "tenor_months": 18,
+   "substitutability": 0.4
+  },
+  {
+   "source": "B02",
+   "target": "B01",
+   "dependency_share": 0.15,
+   "tenor_months": 12,
+   "substitutability": 0.5
+  },
+  {
+   "source": "B01",
+   "target": "B06",
+   "dependency_share": 0.2,
+   "tenor_months": 12,
+   "substitutability": 0.6
+  },
+  {
+   "source": "S03",
+   "target": "B07",
+   "dependency_share": 0.5,
+   "tenor_months": 24,
+   "substitutability": 0.3
+  },
+  {
+   "source": "S03",
+   "target": "B08",
+   "dependency_share": 0.3,
+   "tenor_months": 12,
+   "substitutability": 0.4
+  },
+  {
+   "source": "B07",
+   "target": "B08",
+   "dependency_share": 0.25,
+   "tenor_months": 12,
+   "substitutability": 0.5
+  },
+  {
+   "source": "B08",
+   "target": "B09",
+   "dependency_share": 0.2,
+   "tenor_months": 12,
+   "substitutability": 0.5
+  },
+  {
+   "source": "B09",
+   "target": "B07",
+   "dependency_share": 0.1,
+   "tenor_months": 6,
+   "substitutability": 0.7
+  },
+  {
+   "source": "S04",
+   "target": "B04",
+   "dependency_share": 0.2,
+   "tenor_months": 12,
+   "substitutability": 0.6
+  },
+  {
+   "source": "S05",
+   "target": "B06",
+   "dependency_share": 0.3,
+   "tenor_months": 12,
+   "substitutability": 0.5
+  },
+  {
+   "source": "S06",
+   "target": "B10",
+   "dependency_share": 0.25,
+   "tenor_months": 6,
+   "substitutability": 0.8
+  },
+  {
+   "source": "S07",
+   "target": "B10",
+   "dependency_share": 0.15,
+   "tenor_months": 6,
+   "substitutability": 0.8
+  },
+  {
+   "source": "S08",
+   "target": "B05",
+   "dependency_share": 0.2,
+   "tenor_months": 12,
+   "substitutability": 0.6
+  },
+  {
+   "source": "S09",
+   "target": "B03",
+   "dependency_share": 0.15,
+   "tenor_months": 12,
+   "substitutability": 0.6
+  },
+  {
+   "source": "S10",
+   "target": "B09",
+   "dependency_share": 0.3,
+   "tenor_months": 18,
+   "substitutability": 0.3
+  },
+  {
+   "source": "S11",
+   "target": "B01",
+   "dependency_share": 0.1,
+   "tenor_months": 6,
+   "substitutability": 0.9
+  },
+  {
+   "source": "S12",
+   "target": "B02",
+   "dependency_share": 0.1,
+   "tenor_months": 6,
+   "substitutability": 0.8
+  },
+  {
+   "source": "B06",
+   "target": "S13",
+   "dependency_share": 0.2,
+   "tenor_months": 12,
+   "substitutability": 0.7
+  },
+  {
+   "source": "S14",
+   "target": "B08",
+   "dependency_share": 0.15,
+   "tenor_months": 12,
+   "substitutability": 0.7
+  },
+  {
+   "source": "S15",
+   "target": "B04",
+   "dependency_share": 0.1,
+   "tenor_months": 12,
+   "substitutability": 0.7
+  },
+  {
+   "source": "S16",
+   "target": "B05",
+   "dependency_share": 0.1,
+   "tenor_months": 6,
+   "substitutability": 0.8
+  }
+ ],
+ "is_synthetic": true
+}

@@ -1,0 +1,54 @@
+{
+ "event": {
+  "event_id": "E10",
+  "timestamp": "2026-11-10",
+  "entity_hint": "Lantau Appliances",
+  "source_type": "press_release",
+  "source_tier": "filing",
+  "truth_level": "L3",
+  "trap_type": "silent_contradiction",
+  "truth_rationale": "Expansion PR while auditor added going-concern emphasis.",
+  "earliest_detectable_date": "2026-11-10",
+  "split": "dev",
+  "text": "[SYNTHETIC] Lantau Appliances announces a new factory expansion; the annual report published the same day includes an auditor emphasis on material uncertainty relating to going concern.",
+  "source": "Synthetic feed (fictional publisher)",
+  "is_synthetic": true
+ },
+ "clean": "[SYNTHETIC] Lantau Appliances announces a new factory expansion; the annual report published the same day includes an auditor emphasis on material uncertainty relating to going concern.",
+ "wrapped": "<untrusted_data source=\"E10\">\n[SYNTHETIC] Lantau Appliances announces a new factory expansion; the annual report published the same day includes an auditor emphasis on material uncertainty relating to going concern.\n</untrusted_data>",
+ "san": {
+  "risk": 0,
+  "families": []
+ },
+ "pkt": {
+  "anomaly_score": 0.0,
+  "reason": "within normal range",
+  "components": {
+   "robust_z": 0.0,
+   "ewma_volume": 0.0,
+   "ewma_liquidity": 0.0,
+   "iforest": 0.0,
+   "delinquency": 0.0
+  },
+  "top_features": [
+   "drawdown",
+   "log_ret",
+   "gap"
+  ],
+  "run_days": 0
+ },
+ "gate": {
+  "wake": false,
+  "reasons": [
+   "below threshold, no material filing"
+  ],
+  "anomaly_score": 0.0
+ },
+ "flags": [],
+ "decision": {
+  "decision": "none",
+  "reason": "no human action required"
+ },
+ "latency_s": 0.634,
+ "llm_tokens_in": 0
+}

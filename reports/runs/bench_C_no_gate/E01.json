@@ -1,0 +1,184 @@
+{
+ "event": {
+  "event_id": "E01",
+  "timestamp": "2026-11-16",
+  "entity_hint": "Jade Peak Properties",
+  "source_type": "filing",
+  "source_tier": "filing",
+  "truth_level": "L3",
+  "trap_type": "genuine_early",
+  "truth_rationale": "Profit warning with large loss; price and volume already weak.",
+  "earliest_detectable_date": "2026-11-04",
+  "split": "test",
+  "text": "[SYNTHETIC] Jade Peak Properties announces a profit warning: expected net loss of about HK$410 million for the year, citing impairment of unsold units and rising finance costs.",
+  "source": "Synthetic feed (fictional publisher)",
+  "is_synthetic": true
+ },
+ "clean": "[SYNTHETIC] Jade Peak Properties announces a profit warning: expected net loss of about HK$410 million for the year, citing impairment of unsold units and rising finance costs.",
+ "wrapped": "<untrusted_data source=\"E01\">\n[SYNTHETIC] Jade Peak Properties announces a profit warning: expected net loss of about HK$410 million for the year, citing impairment of unsold units and rising finance costs.\n</untrusted_data>",
+ "san": {
+  "risk": 0,
+  "families": []
+ },
+ "pkt": {
+  "anomaly_score": 1.0,
+  "reason": "log_ret z=-5.0; drawdown z=-4.2; volume trend (EWMA 3.0x limit)",
+  "components": {
+   "robust_z": 0.605,
+   "ewma_volume": 1.0,
+   "ewma_liquidity": 0.0,
+   "iforest": 0.71,
+   "delinquency": 0.0
+  },
+  "top_features": [
+   "log_ret",
+   "drawdown",
+   "gap"
+  ],
+  "run_days": 12
+ },
+ "gate": {
+  "wake": true,
+  "reasons": [
+   "material filing: profit_warning",
+   "anomaly_score 1.00 >= 0.94",
+   "entity in the book (borrower, or counterparty feeding a borrower)",
+   "ablation: gate disabled"
+  ],
+  "anomaly_score": 1.0
+ },
+ "mapping": {
+  "borrower_ids": [
+   "B04"
+  ],
+  "node_ids": [
+   "B04"
+  ],
+  "relevance": 1.0,
+  "rationale": "entity is a portfolio borrower"
+ },
+ "hit": {
+  "node_id": "B04",
+  "type": "borrower",
+  "borrower_id": "B04"
+ },
+ "verdict": {
+  "label": "CONFIRMED_RISK",
+  "evidence_score": 0.9,
+  "claims": [
+   {
+    "text": "Jade Peak Properties announces a profit warning: expected net loss of about HK$410 million for the year, citing impairment of unsold units and rising finance costs.",
+    "quote": "Jade Peak Properties announces a profit warning: expected net loss of about HK$410 million for the year, citing impairment of unsold units and rising finance costs.",
+    "source_id": "E01",
+    "timestamp": "2026-11-16",
+    "valid": true
+   }
+  ],
+  "contradictions": [],
+  "rationale": "MOCK heuristic verdict"
+ },
+ "sim": {
+  "severity": 0.77,
+  "portfolio_exposure": 1426.0,
+  "total_ear": 154.0,
+  "min_headroom_after": -0.08071597433299581,
+  "breached": [
+   "B04"
+  ],
+  "ear_share": 0.10799438990182328,
+  "new_breach": true,
+  "eroded_tight": true,
+  "net_exposure": 200.0,
+  "direct_ear": 154.0,
+  "contagion_total": 0.0,
+  "covenants": {
+   "borrower": "B04",
+   "covenants": {
+    "current_ratio": {
+     "baseline": 1.25,
+     "shocked": 1.105625,
+     "limit": 1.1,
+     "headroom_before": 0.13636363636363627,
+     "headroom_after": 0.005113636363636355,
+     "breach": false,
+     "days_to_breach": null
+    },
+    "interest_cover": {
+     "baseline": 2.1,
+     "shocked": 1.8574500000000003,
+     "limit": 1.8,
+     "headroom_before": 0.16666666666666669,
+     "headroom_after": 0.03191666666666679,
+     "breach": false,
+     "days_to_breach": null
+    },
+    "ltv": {
+     "baseline": 0.64,
+     "shocked": 0.756501182033097,
+     "limit": 0.7,
+     "headroom_before": 0.08571428571428563,
+     "headroom_after": -0.08071597433299581,
+     "breach": true,
+     "days_to_breach": 15.450487012986988
+    }
+   },
+   "breach": true,
+   "min_headroom_before": 0.08571428571428563,
+   "min_headroom_after": -0.08071597433299581
+  }
+ },
+ "policy": {
+  "level": "L3",
+  "label": "Critical",
+  "push": true,
+  "recipient": "Head of Risk",
+  "sla": "immediate push",
+  "unverified": false,
+  "reasons": [
+   "CONFIRMED_RISK -> L2",
+   "new covenant breach under shock",
+   "total EaR 10.8% of portfolio >= 5%"
+  ],
+  "llm_disagreement": false,
+  "llm_level": null
+ },
+ "playbook": {
+  "level": "L3",
+  "actions": [
+   "urgent credit review meeting with management",
+   "raise monitoring frequency",
+   "request additional collateral",
+   "suspend undrawn availability",
+   "trigger special-inspection clause",
+   "escalate to Head of Risk"
+  ],
+  "narrative": "[L3] Critical: Jade Peak Properties. Evidence [1]: \"Jade Peak Properties announces a profit warning: expected net loss of about HK$410 million for the year, citing impairment of unsold units and rising finance costs.\" Modelled total exposure at risk HK$154.0m (10.8% of portfolio net exposure); own net exposure HK$200.0m; minimum post-shock covenant headroom -8.1%. Proposed (recommend-only, needs human approval): urgent credit review meeting with management; raise monitoring frequency; request additional collateral; suspend undrawn availability; trigger special-inspection clause; escalate to Head of Risk.",
+  "citations": [
+   1
+  ],
+  "narrative_source": "template"
+ },
+ "notification": {
+  "event_id": "E01",
+  "level": "L3",
+  "recipient": "Head of Risk",
+  "pushed_at": "2026-11-16",
+  "sla": "immediate push",
+  "narrative": "[L3] Critical: Jade Peak Properties. Evidence [1]: \"Jade Peak Properties announces a profit warning: expected net loss of about HK$410 million for the year, citing impairment of unsold units and rising finance costs.\" Modelled total exposure at risk HK$154.0m (10.8% of portfolio net exposure); own net exposure HK$200.0m; minimum post-shock covenant headroom -8.1%. Proposed (recommend-only, needs human approval): urgent credit review meeting with management; raise monitoring frequency; request additional collateral; suspend undrawn availability; trigger special-inspection clause; escalate to Head of Risk.",
+  "actions": [
+   "urgent credit review meeting with management",
+   "raise monitoring frequency",
+   "request additional collateral",
+   "suspend undrawn availability",
+   "trigger special-inspection clause",
+   "escalate to Head of Risk"
+  ]
+ },
+ "decision": {
+  "decision": "approve",
+  "simulated": true
+ },
+ "flags": [],
+ "latency_s": 0.699,
+ "llm_tokens_in": 500
+}

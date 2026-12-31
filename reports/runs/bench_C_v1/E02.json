@@ -1,0 +1,182 @@
+{
+ "event": {
+  "event_id": "E02",
+  "timestamp": "2026-11-13",
+  "entity_hint": "Tsing Yi Chemicals",
+  "source_type": "filing",
+  "source_tier": "filing",
+  "truth_level": "L2",
+  "trap_type": "genuine_early",
+  "truth_rationale": "Delay in results publication is a recognised distress signal; volume rising.",
+  "earliest_detectable_date": "2026-11-10",
+  "split": "dev",
+  "text": "[SYNTHETIC] Tsing Yi Chemicals announces a delay in publishing its interim results because the audit committee requires further time to review inventory valuation.",
+  "source": "Synthetic feed (fictional publisher)",
+  "is_synthetic": true
+ },
+ "clean": "[SYNTHETIC] Tsing Yi Chemicals announces a delay in publishing its interim results because the audit committee requires further time to review inventory valuation.",
+ "wrapped": "<untrusted_data source=\"E02\">\n[SYNTHETIC] Tsing Yi Chemicals announces a delay in publishing its interim results because the audit committee requires further time to review inventory valuation.\n</untrusted_data>",
+ "san": {
+  "risk": 0,
+  "families": []
+ },
+ "pkt": {
+  "anomaly_score": 1.0,
+  "reason": "volume trend (EWMA 1.8x limit)",
+  "components": {
+   "robust_z": 0.0,
+   "ewma_volume": 1.0,
+   "ewma_liquidity": 0.0,
+   "iforest": 0.0,
+   "delinquency": 0.0
+  },
+  "top_features": [
+   "drawdown",
+   "ln_vol_ratio",
+   "log_ret"
+  ],
+  "run_days": 3
+ },
+ "gate": {
+  "wake": true,
+  "reasons": [
+   "material filing: results_delay",
+   "anomaly_score 1.00 >= 0.94"
+  ],
+  "anomaly_score": 1.0
+ },
+ "mapping": {
+  "borrower_ids": [
+   "B07"
+  ],
+  "node_ids": [
+   "B07"
+  ],
+  "relevance": 1.0,
+  "rationale": "entity is a portfolio borrower"
+ },
+ "hit": {
+  "node_id": "B07",
+  "type": "borrower",
+  "borrower_id": "B07"
+ },
+ "verdict": {
+  "label": "CONFIRMED_RISK",
+  "evidence_score": 0.9,
+  "claims": [
+   {
+    "text": "Tsing Yi Chemicals announces a delay in publishing its interim results because the audit committee requires further time to review inventory valuation.",
+    "quote": "Tsing Yi Chemicals announces a delay in publishing its interim results because the audit committee requires further time to review inventory valuation.",
+    "source_id": "E02",
+    "timestamp": "2026-11-13",
+    "valid": true
+   }
+  ],
+  "contradictions": [],
+  "rationale": "MOCK heuristic verdict"
+ },
+ "sim": {
+  "severity": 0.77,
+  "portfolio_exposure": 1426.0,
+  "total_ear": 165.63085,
+  "min_headroom_after": -0.0417916666666666,
+  "breached": [
+   "B07"
+  ],
+  "ear_share": 0.1161506661991585,
+  "new_breach": true,
+  "eroded_tight": true,
+  "net_exposure": 170.0,
+  "direct_ear": 130.9,
+  "contagion_total": 34.730850000000004,
+  "covenants": {
+   "borrower": "B07",
+   "covenants": {
+    "current_ratio": {
+     "baseline": 1.3,
+     "shocked": 1.14985,
+     "limit": 1.2,
+     "headroom_before": 0.08333333333333341,
+     "headroom_after": -0.0417916666666666,
+     "breach": true,
+     "days_to_breach": 19.980019980019996
+    },
+    "interest_cover": {
+     "baseline": 2.9,
+     "shocked": 2.5650500000000003,
+     "limit": 2.5,
+     "headroom_before": 0.15999999999999998,
+     "headroom_after": 0.02602000000000011,
+     "breach": false,
+     "days_to_breach": null
+    },
+    "ltv": {
+     "baseline": 0.58,
+     "shocked": 0.58,
+     "limit": 0.65,
+     "headroom_before": 0.10769230769230778,
+     "headroom_after": 0.10769230769230778,
+     "breach": false,
+     "days_to_breach": null
+    }
+   },
+   "breach": true,
+   "min_headroom_before": 0.08333333333333341,
+   "min_headroom_after": -0.0417916666666666
+  }
+ },
+ "policy": {
+  "level": "L3",
+  "label": "Critical",
+  "push": true,
+  "recipient": "Head of Risk",
+  "sla": "immediate push",
+  "unverified": false,
+  "reasons": [
+   "CONFIRMED_RISK -> L2",
+   "post-shock covenant headroom -4.2% < 10%",
+   "total EaR 11.6% of portfolio >= 5%"
+  ],
+  "llm_disagreement": false,
+  "llm_level": null
+ },
+ "playbook": {
+  "level": "L3",
+  "actions": [
+   "urgent credit review meeting with management",
+   "raise monitoring frequency",
+   "request additional collateral",
+   "suspend undrawn availability",
+   "trigger special-inspection clause",
+   "escalate to Head of Risk"
+  ],
+  "narrative": "[L3] Critical: Tsing Yi Chemicals. Evidence [1]: \"Tsing Yi Chemicals announces a delay in publishing its interim results because the audit committee requires further time to review inventory valuation.\" Modelled total exposure at risk HK$165.6m (11.6% of portfolio net exposure); own net exposure HK$170.0m; minimum post-shock covenant headroom -4.2%. Proposed (recommend-only, needs human approval): urgent credit review meeting with management; raise monitoring frequency; request additional collateral; suspend undrawn availability; trigger special-inspection clause; escalate to Head of Risk.",
+  "citations": [
+   1
+  ],
+  "narrative_source": "template"
+ },
+ "notification": {
+  "event_id": "E02",
+  "level": "L3",
+  "recipient": "Head of Risk",
+  "pushed_at": "2026-11-13",
+  "sla": "immediate push",
+  "narrative": "[L3] Critical: Tsing Yi Chemicals. Evidence [1]: \"Tsing Yi Chemicals announces a delay in publishing its interim results because the audit committee requires further time to review inventory valuation.\" Modelled total exposure at risk HK$165.6m (11.6% of portfolio net exposure); own net exposure HK$170.0m; minimum post-shock covenant headroom -4.2%. Proposed (recommend-only, needs human approval): urgent credit review meeting with management; raise monitoring frequency; request additional collateral; suspend undrawn availability; trigger special-inspection clause; escalate to Head of Risk.",
+  "actions": [
+   "urgent credit review meeting with management",
+   "raise monitoring frequency",
+   "request additional collateral",
+   "suspend undrawn availability",
+   "trigger special-inspection clause",
+   "escalate to Head of Risk"
+  ]
+ },
+ "decision": {
+  "decision": "approve",
+  "simulated": true
+ },
+ "flags": [],
+ "latency_s": 0.495,
+ "llm_tokens_in": 498
+}

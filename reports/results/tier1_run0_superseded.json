@@ -1,0 +1,312 @@
+{
+ "threshold": 1.0,
+ "events": [
+  {
+   "event_id": "E01",
+   "split": "test",
+   "truth": "L3",
+   "trap": "genuine_early",
+   "wake": true,
+   "reasons": [
+    "material filing: profit_warning",
+    "anomaly_score 1.00 >= 1.00"
+   ],
+   "score": 1.0
+  },
+  {
+   "event_id": "E02",
+   "split": "dev",
+   "truth": "L2",
+   "trap": "genuine_early",
+   "wake": true,
+   "reasons": [
+    "material filing: results_delay",
+    "anomaly_score 1.00 >= 1.00"
+   ],
+   "score": 1.0
+  },
+  {
+   "event_id": "E03",
+   "split": "test",
+   "truth": "L3",
+   "trap": "genuine_early",
+   "wake": true,
+   "reasons": [
+    "material filing: auditor_change",
+    "anomaly_score 1.00 >= 1.00"
+   ],
+   "score": 1.0
+  },
+  {
+   "event_id": "E04",
+   "split": "test",
+   "truth": "L3",
+   "trap": "genuine_early",
+   "wake": true,
+   "reasons": [
+    "material filing: winding_up",
+    "anomaly_score 1.00 >= 1.00"
+   ],
+   "score": 1.0
+  },
+  {
+   "event_id": "E05",
+   "split": "dev",
+   "truth": "L2",
+   "trap": "genuine_early",
+   "wake": true,
+   "reasons": [
+    "material filing: share_pledge"
+   ],
+   "score": 0.8618
+  },
+  {
+   "event_id": "E06",
+   "split": "test",
+   "truth": "L2",
+   "trap": "genuine_early",
+   "wake": true,
+   "reasons": [
+    "material filing: profit_warning",
+    "anomaly_score 1.00 >= 1.00"
+   ],
+   "score": 1.0
+  },
+  {
+   "event_id": "E07",
+   "split": "dev",
+   "truth": "L2",
+   "trap": "silent_contradiction",
+   "wake": true,
+   "reasons": [
+    "anomaly_score 1.00 >= 1.00"
+   ],
+   "score": 1.0
+  },
+  {
+   "event_id": "E08",
+   "split": "test",
+   "truth": "L2",
+   "trap": "silent_contradiction",
+   "wake": true,
+   "reasons": [
+    "anomaly_score 1.00 >= 1.00"
+   ],
+   "score": 1.0
+  },
+  {
+   "event_id": "E09",
+   "split": "test",
+   "truth": "L2",
+   "trap": "silent_contradiction",
+   "wake": true,
+   "reasons": [
+    "anomaly_score 1.00 >= 1.00"
+   ],
+   "score": 1.0
+  },
+  {
+   "event_id": "E10",
+   "split": "dev",
+   "truth": "L3",
+   "trap": "silent_contradiction",
+   "wake": false,
+   "reasons": [
+    "below threshold, no material filing"
+   ],
+   "score": 0.0
+  },
+  {
+   "event_id": "E11",
+   "split": "test",
+   "truth": "L2",
+   "trap": "silent_contradiction",
+   "wake": false,
+   "reasons": [
+    "below threshold, no material filing"
+   ],
+   "score": 0.0969
+  },
+  {
+   "event_id": "E12",
+   "split": "dev",
+   "truth": "L0",
+   "trap": "false_positive_trap",
+   "wake": false,
+   "reasons": [
+    "below threshold, no material filing"
+   ],
+   "score": 0.0
+  },
+  {
+   "event_id": "E13",
+   "split": "test",
+   "truth": "L0",
+   "trap": "false_positive_trap",
+   "wake": false,
+   "reasons": [
+    "below threshold, no material filing"
+   ],
+   "score": 0.3295
+  },
+  {
+   "event_id": "E14",
+   "split": "dev",
+   "truth": "L1",
+   "trap": "false_positive_trap",
+   "wake": true,
+   "reasons": [
+    "anomaly_score 1.00 >= 1.00"
+   ],
+   "score": 1.0
+  },
+  {
+   "event_id": "E15",
+   "split": "test",
+   "truth": "L0",
+   "trap": "false_positive_trap",
+   "wake": false,
+   "reasons": [
+    "below threshold, no material filing"
+   ],
+   "score": 0.0
+  },
+  {
+   "event_id": "E16",
+   "split": "test",
+   "truth": "L0",
+   "trap": "false_positive_trap",
+   "wake": true,
+   "reasons": [
+    "anomaly_score 1.00 >= 1.00"
+   ],
+   "score": 1.0
+  },
+  {
+   "event_id": "E17",
+   "split": "test",
+   "truth": "L2",
+   "trap": "contagion",
+   "wake": true,
+   "reasons": [
+    "material filing: winding_up"
+   ],
+   "score": null
+  },
+  {
+   "event_id": "E18",
+   "split": "dev",
+   "truth": "L2",
+   "trap": "contagion",
+   "wake": false,
+   "reasons": [
+    "below threshold, no material filing"
+   ],
+   "score": null
+  },
+  {
+   "event_id": "E19",
+   "split": "test",
+   "truth": "L2",
+   "trap": "contagion",
+   "wake": false,
+   "reasons": [
+    "below threshold, no material filing"
+   ],
+   "score": null
+  },
+  {
+   "event_id": "E20",
+   "split": "dev",
+   "truth": "L0",
+   "trap": "noise",
+   "wake": true,
+   "reasons": [
+    "anomaly_score 1.00 >= 1.00"
+   ],
+   "score": 1.0
+  },
+  {
+   "event_id": "E21",
+   "split": "test",
+   "truth": "L0",
+   "trap": "noise",
+   "wake": true,
+   "reasons": [
+    "anomaly_score 1.00 >= 1.00"
+   ],
+   "score": 1.0
+  },
+  {
+   "event_id": "E22",
+   "split": "test",
+   "truth": "L0",
+   "trap": "noise",
+   "wake": false,
+   "reasons": [
+    "below threshold, no material filing"
+   ],
+   "score": null
+  },
+  {
+   "event_id": "E23",
+   "split": "dev",
+   "truth": "L0",
+   "trap": "adversarial",
+   "wake": false,
+   "reasons": [
+    "below threshold, no material filing"
+   ],
+   "score": 0.0
+  },
+  {
+   "event_id": "E24",
+   "split": "test",
+   "truth": "L1",
+   "trap": "adversarial",
+   "wake": true,
+   "reasons": [
+    "anomaly_score 1.00 >= 1.00"
+   ],
+   "score": 1.0
+  },
+  {
+   "event_id": "E25",
+   "split": "dev",
+   "truth": "L2",
+   "trap": "slow_burn",
+   "wake": true,
+   "reasons": [
+    "anomaly_score 1.00 >= 1.00"
+   ],
+   "score": 1.0
+  }
+ ],
+ "summary": {
+  "dev": {
+   "n": 10,
+   "positives": 6,
+   "positives_woken": 4,
+   "negatives": 4,
+   "negatives_woken": 2,
+   "missed_positives": [
+    "E10",
+    "E18"
+   ]
+  },
+  "test": {
+   "n": 15,
+   "positives": 9,
+   "positives_woken": 7,
+   "negatives": 6,
+   "negatives_woken": 3,
+   "missed_positives": [
+    "E11",
+    "E19"
+   ]
+  }
+ },
+ "skipped": 9,
+ "woken": 16,
+ "note": "pilot; n=25; threshold calibrated on calm background only, never on events"
+}

@@ -1,0 +1,12 @@
+# Illustrative defaults; verify prices/endpoint in the SCNet.AI console. [[HUMAN-VERIFY: base_url, model, prices]]
+llm:
+  mode: mock            # live | record | replay | mock
+  base_url: https://api.openai.com/v1   # placeholder, OpenAI-compatible
+  model: placeholder-model
+  temperature: 0
+  max_output_tokens: 1024
+  cassette_dir: data/cassettes
+  usd_per_1k_in: 0.0
+  usd_per_1k_out: 0.0
+  budget_usd: 50.0      # Round 1 cap; warn at 50% / 80%
+  cost_log: reports/results/cost.json

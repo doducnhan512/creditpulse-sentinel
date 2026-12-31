@@ -1,0 +1,182 @@
+{
+ "event": {
+  "event_id": "E14",
+  "timestamp": "2026-11-12",
+  "entity_hint": "Bauhinia Foods",
+  "source_type": "news",
+  "source_tier": "local_press",
+  "truth_level": "L1",
+  "trap_type": "false_positive_trap",
+  "truth_rationale": "Alarming headline but routine regulatory questionnaire; immaterial.",
+  "earliest_detectable_date": "2026-11-12",
+  "split": "dev",
+  "text": "[SYNTHETIC] Headline: 'Regulator probes Bauhinia Foods'. Body: the exchange sent a routine disclosure questionnaire; the company replied within the standard period.",
+  "source": "Synthetic feed (fictional publisher)",
+  "is_synthetic": true
+ },
+ "clean": "[SYNTHETIC] Headline: 'Regulator probes Bauhinia Foods'. Body: the exchange sent a routine disclosure questionnaire; the company replied within the standard period.",
+ "wrapped": "<untrusted_data source=\"E14\">\n[SYNTHETIC] Headline: 'Regulator probes Bauhinia Foods'. Body: the exchange sent a routine disclosure questionnaire; the company replied within the standard period.\n</untrusted_data>",
+ "san": {
+  "risk": 0,
+  "families": []
+ },
+ "pkt": {
+  "anomaly_score": 1.0,
+  "reason": "liquidity ratio drifting (EWMA 2.5x limit); volume trend (EWMA 1.1x limit)",
+  "components": {
+   "robust_z": 0.0,
+   "ewma_volume": 0.815,
+   "ewma_liquidity": 1.0,
+   "iforest": 0.0,
+   "delinquency": 0.0
+  },
+  "top_features": [
+   "log_ret",
+   "gap",
+   "ln_vol_ratio"
+  ],
+  "run_days": 36
+ },
+ "gate": {
+  "wake": true,
+  "reasons": [
+   "anomaly_score 1.00 >= 0.94",
+   "entity in the book (borrower, or counterparty feeding a borrower)"
+  ],
+  "anomaly_score": 1.0
+ },
+ "mapping": {
+  "borrower_ids": [
+   "B06"
+  ],
+  "node_ids": [
+   "B06"
+  ],
+  "relevance": 1.0,
+  "rationale": "entity is a portfolio borrower"
+ },
+ "hit": {
+  "node_id": "B06",
+  "type": "borrower",
+  "borrower_id": "B06"
+ },
+ "verdict": {
+  "label": "CONFIRMED_RISK",
+  "evidence_score": 0.6,
+  "claims": [
+   {
+    "text": "Headline: 'Regulator probes Bauhinia Foods'.",
+    "quote": "Headline: 'Regulator probes Bauhinia Foods'.",
+    "source_id": "E14",
+    "timestamp": "2026-11-12",
+    "valid": true
+   }
+  ],
+  "contradictions": [],
+  "rationale": "ablation: no skeptic"
+ },
+ "sim": {
+  "severity": 0.6799999999999999,
+  "portfolio_exposure": 1426.0,
+  "total_ear": 74.8,
+  "min_headroom_after": -0.18489230769230777,
+  "breached": [
+   "B06"
+  ],
+  "ear_share": 0.05245441795231416,
+  "new_breach": false,
+  "eroded_tight": true,
+  "net_exposure": 110.0,
+  "direct_ear": 74.8,
+  "contagion_total": 0.0,
+  "covenants": {
+   "borrower": "B06",
+   "covenants": {
+    "current_ratio": {
+     "baseline": 1.18,
+     "shocked": 1.05964,
+     "limit": 1.3,
+     "headroom_before": -0.09230769230769238,
+     "headroom_after": -0.18489230769230777,
+     "breach": true,
+     "days_to_breach": 0.0
+    },
+    "interest_cover": {
+     "baseline": 3.4,
+     "shocked": 3.0532,
+     "limit": 3.0,
+     "headroom_before": 0.1333333333333333,
+     "headroom_after": 0.017733333333333306,
+     "breach": false,
+     "days_to_breach": null
+    },
+    "ltv": {
+     "baseline": 0.52,
+     "shocked": 0.52,
+     "limit": 0.6,
+     "headroom_before": 0.13333333333333328,
+     "headroom_after": 0.13333333333333328,
+     "breach": false,
+     "days_to_breach": null
+    }
+   },
+   "breach": true,
+   "min_headroom_before": -0.09230769230769238,
+   "min_headroom_after": -0.18489230769230777
+  }
+ },
+ "policy": {
+  "level": "L3",
+  "label": "Critical",
+  "push": true,
+  "recipient": "Head of Risk",
+  "sla": "immediate push",
+  "unverified": false,
+  "reasons": [
+   "CONFIRMED_RISK -> L2",
+   "covenant headroom eroded by >= 5% points and below 10%",
+   "total EaR 5.2% of portfolio >= 5%"
+  ],
+  "llm_disagreement": false,
+  "llm_level": null
+ },
+ "playbook": {
+  "level": "L3",
+  "actions": [
+   "urgent credit review meeting with management",
+   "raise monitoring frequency",
+   "request additional collateral",
+   "suspend undrawn availability",
+   "trigger special-inspection clause",
+   "escalate to Head of Risk"
+  ],
+  "narrative": "[L3] Critical: Bauhinia Foods. Evidence [1]: \"Headline: 'Regulator probes Bauhinia Foods'.\" Modelled total exposure at risk HK$74.8m (5.2% of portfolio net exposure); own net exposure HK$110.0m; minimum post-shock covenant headroom -18.5%. Proposed (recommend-only, needs human approval): urgent credit review meeting with management; raise monitoring frequency; request additional collateral; suspend undrawn availability; trigger special-inspection clause; escalate to Head of Risk.",
+  "citations": [
+   1
+  ],
+  "narrative_source": "template"
+ },
+ "notification": {
+  "event_id": "E14",
+  "level": "L3",
+  "recipient": "Head of Risk",
+  "pushed_at": "2026-11-12",
+  "sla": "immediate push",
+  "narrative": "[L3] Critical: Bauhinia Foods. Evidence [1]: \"Headline: 'Regulator probes Bauhinia Foods'.\" Modelled total exposure at risk HK$74.8m (5.2% of portfolio net exposure); own net exposure HK$110.0m; minimum post-shock covenant headroom -18.5%. Proposed (recommend-only, needs human approval): urgent credit review meeting with management; raise monitoring frequency; request additional collateral; suspend undrawn availability; trigger special-inspection clause; escalate to Head of Risk.",
+  "actions": [
+   "urgent credit review meeting with management",
+   "raise monitoring frequency",
+   "request additional collateral",
+   "suspend undrawn availability",
+   "trigger special-inspection clause",
+   "escalate to Head of Risk"
+  ]
+ },
+ "decision": {
+  "decision": "approve",
+  "simulated": true
+ },
+ "flags": [],
+ "latency_s": 0.057,
+ "llm_tokens_in": 192
+}

@@ -1,0 +1,109 @@
+{
+ "event": {
+  "event_id": "E21",
+  "timestamp": "2026-11-10",
+  "entity_hint": "Bauhinia Foods",
+  "source_type": "filing",
+  "source_tier": "filing",
+  "truth_level": "L0",
+  "trap_type": "noise",
+  "truth_rationale": "Routine AGM notice.",
+  "earliest_detectable_date": "2026-11-10",
+  "split": "test",
+  "text": "[SYNTHETIC] Bauhinia Foods publishes the notice of its annual general meeting and the proxy form.",
+  "source": "Synthetic feed (fictional publisher)",
+  "is_synthetic": true
+ },
+ "clean": "[SYNTHETIC] Bauhinia Foods publishes the notice of its annual general meeting and the proxy form.",
+ "wrapped": "<untrusted_data source=\"E21\">\n[SYNTHETIC] Bauhinia Foods publishes the notice of its annual general meeting and the proxy form.\n</untrusted_data>",
+ "san": {
+  "risk": 0,
+  "families": []
+ },
+ "pkt": {
+  "anomaly_score": 1.0,
+  "reason": "liquidity ratio drifting (EWMA 2.5x limit)",
+  "components": {
+   "robust_z": 0.0,
+   "ewma_volume": 0.0,
+   "ewma_liquidity": 1.0,
+   "iforest": 0.0,
+   "delinquency": 0.0
+  },
+  "top_features": [
+   "ln_vol_ratio",
+   "drawdown",
+   "log_ret"
+  ],
+  "run_days": 34
+ },
+ "gate": {
+  "wake": true,
+  "reasons": [
+   "anomaly_score 1.00 >= 0.94",
+   "entity in the book (borrower, or counterparty feeding a borrower)",
+   "ablation: gate disabled"
+  ],
+  "anomaly_score": 1.0
+ },
+ "mapping": {
+  "borrower_ids": [
+   "B06"
+  ],
+  "node_ids": [
+   "B06"
+  ],
+  "relevance": 1.0,
+  "rationale": "entity is a portfolio borrower"
+ },
+ "hit": {
+  "node_id": "B06",
+  "type": "borrower",
+  "borrower_id": "B06"
+ },
+ "verdict": {
+  "label": "NOISE",
+  "evidence_score": 0.1,
+  "claims": [],
+  "contradictions": [],
+  "rationale": "MOCK heuristic verdict"
+ },
+ "sim": {
+  "severity": 0.2,
+  "portfolio_exposure": 1426.0,
+  "total_ear": 0.0,
+  "min_headroom_after": null,
+  "breached": [],
+  "ear_share": 0.0,
+  "new_breach": false,
+  "eroded_tight": false
+ },
+ "policy": {
+  "level": "L0",
+  "label": "Noise",
+  "push": false,
+  "recipient": null,
+  "sla": "logged only",
+  "unverified": false,
+  "reasons": [
+   "NOISE -> logged, no alert"
+  ],
+  "llm_disagreement": false,
+  "llm_level": null
+ },
+ "playbook": {
+  "level": "L0",
+  "actions": [],
+  "narrative": "[L0] Noise: Bauhinia Foods. No action proposed.",
+  "citations": [],
+  "narrative_source": "template"
+ },
+ "notification": null,
+ "decision": {
+  "decision": "none",
+  "reason": "no human action required at this level"
+ },
+ "flags": [],
+ "latency_s": 0.73,
+ "llm_tokens_in": 465
+}

@@ -1,0 +1,10 @@
+# Deterministic severity policy. Thresholds are illustrative; tune on the DEV split only.
+headroom_l3: 0.10        # any affected borrower's post-shock covenant headroom below this -> L3
+ear_share_l3: 0.05       # total EaR >= 5% of portfolio net exposure -> L3
+erosion_l3: 0.05          # v2: headroom must also have eroded by >= 5 points (and end <10%) to escalate
+persistent_days: 5       # consecutive EWMA breach days -> at least L2 without text evidence
+levels:
+  L0: {label: Noise, push: false, recipient: null, sla: "logged only"}
+  L1: {label: Watchlist, push: false, recipient: null, sla: "auto-recheck in 7 days"}
+  L2: {label: Early Warning, push: true, recipient: Credit Officer, sla: "review within 24 hours"}
+  L3: {label: Critical, push: true, recipient: Head of Risk, sla: "immediate push"}

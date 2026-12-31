@@ -1,0 +1,109 @@
+{
+ "split": "dev only",
+ "grid": [
+  {
+   "scale": 0.02,
+   "woken": 10,
+   "level_exact": 4,
+   "levels": {
+    "E02": "L3",
+    "E05": "L2",
+    "E07": "L3",
+    "E10": "L2",
+    "E12": "L1",
+    "E14": "L0",
+    "E18": "L3",
+    "E20": "L0",
+    "E23": "L0",
+    "E25": "L2"
+   }
+  },
+  {
+   "scale": 0.05,
+   "woken": 10,
+   "level_exact": 4,
+   "levels": {
+    "E02": "L3",
+    "E05": "L2",
+    "E07": "L3",
+    "E10": "L2",
+    "E12": "L1",
+    "E14": "L0",
+    "E18": "L3",
+    "E20": "L0",
+    "E23": "L0",
+    "E25": "L2"
+   }
+  },
+  {
+   "scale": 0.1,
+   "woken": 10,
+   "level_exact": 4,
+   "levels": {
+    "E02": "L3",
+    "E05": "L2",
+    "E07": "L3",
+    "E10": "L2",
+    "E12": "L1",
+    "E14": "L0",
+    "E18": "L3",
+    "E20": "L0",
+    "E23": "L0",
+    "E25": "L2"
+   }
+  },
+  {
+   "scale": 0.15,
+   "woken": 10,
+   "level_exact": 4,
+   "levels": {
+    "E02": "L3",
+    "E05": "L2",
+    "E07": "L3",
+    "E10": "L2",
+    "E12": "L1",
+    "E14": "L0",
+    "E18": "L3",
+    "E20": "L0",
+    "E23": "L0",
+    "E25": "L2"
+   }
+  },
+  {
+   "scale": 0.2,
+   "woken": 10,
+   "level_exact": 3,
+   "levels": {
+    "E02": "L3",
+    "E05": "L3",
+    "E07": "L3",
+    "E10": "L2",
+    "E12": "L1",
+    "E14": "L0",
+    "E18": "L3",
+    "E20": "L0",
+    "E23": "L0",
+    "E25": "L2"
+   }
+  },
+  {
+   "scale": 0.3,
+   "woken": 10,
+   "level_exact": 3,
+   "levels": {
+    "E02": "L3",
+    "E05": "L3",
+    "E07": "L3",
+    "E10": "L2",
+    "E12": "L1",
+    "E14": "L0",
+    "E18": "L3",
+    "E20": "L0",
+    "E23": "L0",
+    "E25": "L2"
+   }
+  }
+ ],
+ "chosen_scale": 0.15,
+ "caveat": "no dev event with truth L3 passes the gate, so the L3 boundary is NOT calibrated; mock heuristic verdicts"
+}

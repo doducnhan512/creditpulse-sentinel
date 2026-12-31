@@ -1,0 +1,38 @@
+{
+ "event": {
+  "event_id": "E18",
+  "timestamp": "2026-11-12",
+  "entity_hint": "Anchor Port Supplies",
+  "source_type": "news",
+  "source_tier": "wire",
+  "truth_level": "L2",
+  "trap_type": "contagion",
+  "truth_rationale": "Key supplier fire halts production; downstream borrowers affected.",
+  "earliest_detectable_date": "2026-11-12",
+  "split": "dev",
+  "text": "[SYNTHETIC] Anchor Port Supplies halts production at its main plant after a fire; deliveries to customers are suspended for at least three weeks.",
+  "source": "Synthetic feed (fictional publisher)",
+  "is_synthetic": true
+ },
+ "clean": "[SYNTHETIC] Anchor Port Supplies halts production at its main plant after a fire; deliveries to customers are suspended for at least three weeks.",
+ "wrapped": "<untrusted_data source=\"E18\">\n[SYNTHETIC] Anchor Port Supplies halts production at its main plant after a fire; deliveries to customers are suspended for at least three weeks.\n</untrusted_data>",
+ "san": {
+  "risk": 0,
+  "families": []
+ },
+ "pkt": null,
+ "gate": {
+  "wake": false,
+  "reasons": [
+   "below threshold, no material filing"
+  ],
+  "anomaly_score": null
+ },
+ "flags": [],
+ "decision": {
+  "decision": "none",
+  "reason": "no human action required"
+ },
+ "latency_s": 0.01,
+ "llm_tokens_in": 0
+}

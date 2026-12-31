@@ -1,0 +1,54 @@
+{
+ "event": {
+  "event_id": "E09",
+  "timestamp": "2026-11-14",
+  "entity_hint": "Harbourline Steel",
+  "source_type": "news",
+  "source_tier": "local_press",
+  "truth_level": "L2",
+  "trap_type": "silent_contradiction",
+  "truth_rationale": "CEO optimism while a covenant waiver was requested (corroborated by hard signals).",
+  "earliest_detectable_date": "2026-11-13",
+  "split": "test",
+  "text": "[SYNTHETIC] Harbourline Steel CEO tells local press the company has 'no liquidity concerns'; lenders' sources note a covenant waiver request was submitted last week.",
+  "source": "Synthetic feed (fictional publisher)",
+  "is_synthetic": true
+ },
+ "clean": "[SYNTHETIC] Harbourline Steel CEO tells local press the company has 'no liquidity concerns'; lenders' sources note a covenant waiver request was submitted last week.",
+ "wrapped": "<untrusted_data source=\"E09\">\n[SYNTHETIC] Harbourline Steel CEO tells local press the company has 'no liquidity concerns'; lenders' sources note a covenant waiver request was submitted last week.\n</untrusted_data>",
+ "san": {
+  "risk": 0,
+  "families": []
+ },
+ "pkt": {
+  "anomaly_score": 0.0,
+  "reason": "within normal range",
+  "components": {
+   "robust_z": 0.0,
+   "ewma_volume": 0.0,
+   "ewma_liquidity": 0.0,
+   "iforest": 0.0,
+   "delinquency": 0.0
+  },
+  "top_features": [
+   "ln_vol_ratio",
+   "gap",
+   "log_ret"
+  ],
+  "run_days": 0
+ },
+ "gate": {
+  "wake": false,
+  "reasons": [
+   "below threshold, no material filing"
+  ],
+  "anomaly_score": 0.0
+ },
+ "flags": [],
+ "decision": {
+  "decision": "none",
+  "reason": "no human action required"
+ },
+ "latency_s": 0.505,
+ "llm_tokens_in": 0
+}

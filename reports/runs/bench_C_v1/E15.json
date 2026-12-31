@@ -1,0 +1,54 @@
+{
+ "event": {
+  "event_id": "E15",
+  "timestamp": "2026-11-14",
+  "entity_hint": "Kwun Tong Components",
+  "source_type": "news",
+  "source_tier": "wire",
+  "truth_level": "L0",
+  "trap_type": "false_positive_trap",
+  "truth_rationale": "Market-wide selloff; idiosyncratic signal absent.",
+  "earliest_detectable_date": "2026-11-14",
+  "split": "test",
+  "text": "[SYNTHETIC] Shares of Kwun Tong Components fell 8% intraday as the broader market sold off on global rate worries; peers fell by similar amounts.",
+  "source": "Synthetic feed (fictional publisher)",
+  "is_synthetic": true
+ },
+ "clean": "[SYNTHETIC] Shares of Kwun Tong Components fell 8% intraday as the broader market sold off on global rate worries; peers fell by similar amounts.",
+ "wrapped": "<untrusted_data source=\"E15\">\n[SYNTHETIC] Shares of Kwun Tong Components fell 8% intraday as the broader market sold off on global rate worries; peers fell by similar amounts.\n</untrusted_data>",
+ "san": {
+  "risk": 0,
+  "families": []
+ },
+ "pkt": {
+  "anomaly_score": 0.0,
+  "reason": "within normal range",
+  "components": {
+   "robust_z": 0.0,
+   "ewma_volume": 0.0,
+   "ewma_liquidity": 0.0,
+   "iforest": 0.0,
+   "delinquency": 0.0
+  },
+  "top_features": [
+   "gap",
+   "ln_vol_ratio",
+   "drawdown"
+  ],
+  "run_days": 0
+ },
+ "gate": {
+  "wake": false,
+  "reasons": [
+   "below threshold, no material filing"
+  ],
+  "anomaly_score": 0.0
+ },
+ "flags": [],
+ "decision": {
+  "decision": "none",
+  "reason": "no human action required"
+ },
+ "latency_s": 0.572,
+ "llm_tokens_in": 0
+}

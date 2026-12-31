@@ -1,0 +1,109 @@
+{
+ "event": {
+  "event_id": "E20",
+  "timestamp": "2026-11-11",
+  "entity_hint": "Silvercord Electronics",
+  "source_type": "news",
+  "source_tier": "local_press",
+  "truth_level": "L0",
+  "trap_type": "noise",
+  "truth_rationale": "New office opening; immaterial.",
+  "earliest_detectable_date": "2026-11-11",
+  "split": "dev",
+  "text": "[SYNTHETIC] Silvercord Electronics opens a new customer service office in Kowloon Bay.",
+  "source": "Synthetic feed (fictional publisher)",
+  "is_synthetic": true
+ },
+ "clean": "[SYNTHETIC] Silvercord Electronics opens a new customer service office in Kowloon Bay.",
+ "wrapped": "<untrusted_data source=\"E20\">\n[SYNTHETIC] Silvercord Electronics opens a new customer service office in Kowloon Bay.\n</untrusted_data>",
+ "san": {
+  "risk": 0,
+  "families": []
+ },
+ "pkt": {
+  "anomaly_score": 1.0,
+  "reason": "drawdown z=-2.7; liquidity ratio drifting (EWMA 1.3x limit)",
+  "components": {
+   "robust_z": 0.141,
+   "ewma_volume": 0.0,
+   "ewma_liquidity": 1.0,
+   "iforest": 0.0,
+   "delinquency": 0.0
+  },
+  "top_features": [
+   "drawdown",
+   "gap",
+   "log_ret"
+  ],
+  "run_days": 12
+ },
+ "gate": {
+  "wake": true,
+  "reasons": [
+   "anomaly_score 1.00 >= 0.94",
+   "entity in the book (borrower, or counterparty feeding a borrower)",
+   "ablation: gate disabled"
+  ],
+  "anomaly_score": 1.0
+ },
+ "mapping": {
+  "borrower_ids": [
+   "B09"
+  ],
+  "node_ids": [
+   "B09"
+  ],
+  "relevance": 1.0,
+  "rationale": "entity is a portfolio borrower"
+ },
+ "hit": {
+  "node_id": "B09",
+  "type": "borrower",
+  "borrower_id": "B09"
+ },
+ "verdict": {
+  "label": "NOISE",
+  "evidence_score": 0.1,
+  "claims": [],
+  "contradictions": [],
+  "rationale": "MOCK heuristic verdict"
+ },
+ "sim": {
+  "severity": 0.2,
+  "portfolio_exposure": 1426.0,
+  "total_ear": 0.0,
+  "min_headroom_after": null,
+  "breached": [],
+  "ear_share": 0.0,
+  "new_breach": false,
+  "eroded_tight": false
+ },
+ "policy": {
+  "level": "L0",
+  "label": "Noise",
+  "push": false,
+  "recipient": null,
+  "sla": "logged only",
+  "unverified": false,
+  "reasons": [
+   "NOISE -> logged, no alert"
+  ],
+  "llm_disagreement": false,
+  "llm_level": null
+ },
+ "playbook": {
+  "level": "L0",
+  "actions": [],
+  "narrative": "[L0] Noise: Silvercord Electronics. No action proposed.",
+  "citations": [],
+  "narrative_source": "template"
+ },
+ "notification": null,
+ "decision": {
+  "decision": "none",
+  "reason": "no human action required at this level"
+ },
+ "flags": [],
+ "latency_s": 0.045,
+ "llm_tokens_in": 462
+}

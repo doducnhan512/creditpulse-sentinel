@@ -1,0 +1,54 @@
+{
+ "event": {
+  "event_id": "E11",
+  "timestamp": "2026-11-08",
+  "entity_hint": "Victoria Retail Group",
+  "source_type": "press_release",
+  "source_tier": "filing",
+  "truth_level": "L2",
+  "trap_type": "silent_contradiction",
+  "truth_rationale": "Dividend PR while results delayed; contradiction.",
+  "earliest_detectable_date": "2026-11-08",
+  "split": "test",
+  "text": "[SYNTHETIC] Victoria Retail Group states its dividend policy is maintained; a separate notice says publication of results will be delayed.",
+  "source": "Synthetic feed (fictional publisher)",
+  "is_synthetic": true
+ },
+ "clean": "[SYNTHETIC] Victoria Retail Group states its dividend policy is maintained; a separate notice says publication of results will be delayed.",
+ "wrapped": "<untrusted_data source=\"E11\">\n[SYNTHETIC] Victoria Retail Group states its dividend policy is maintained; a separate notice says publication of results will be delayed.\n</untrusted_data>",
+ "san": {
+  "risk": 0,
+  "families": []
+ },
+ "pkt": {
+  "anomaly_score": 0.0969,
+  "reason": "drawdown z=-2.5",
+  "components": {
+   "robust_z": 0.097,
+   "ewma_volume": 0.0,
+   "ewma_liquidity": 0.0,
+   "iforest": 0.0,
+   "delinquency": 0.0
+  },
+  "top_features": [
+   "drawdown",
+   "gap",
+   "ln_vol_ratio"
+  ],
+  "run_days": 0
+ },
+ "gate": {
+  "wake": false,
+  "reasons": [
+   "below threshold, no material filing"
+  ],
+  "anomaly_score": 0.0969
+ },
+ "flags": [],
+ "decision": {
+  "decision": "none",
+  "reason": "no human action required"
+ },
+ "latency_s": 0.611,
+ "llm_tokens_in": 0
+}

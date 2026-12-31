@@ -1,0 +1,224 @@
+{
+ "event": {
+  "event_id": "E17",
+  "timestamp": "2026-11-09",
+  "entity_hint": "Sinoforge Metals",
+  "source_type": "filing",
+  "source_tier": "filing",
+  "truth_level": "L2",
+  "trap_type": "contagion",
+  "truth_rationale": "Supplier winding-up petition; borrower B03 depends 45% on it (hypothetical). Storyline 3.",
+  "earliest_detectable_date": "2026-11-09",
+  "split": "test",
+  "text": "[SYNTHETIC] Sinoforge Metals announces receipt of a winding-up petition and suspension of two smelting lines.",
+  "source": "Synthetic feed (fictional publisher)",
+  "is_synthetic": true
+ },
+ "clean": "[SYNTHETIC] Sinoforge Metals announces receipt of a winding-up petition and suspension of two smelting lines.",
+ "wrapped": "<untrusted_data source=\"E17\">\n[SYNTHETIC] Sinoforge Metals announces receipt of a winding-up petition and suspension of two smelting lines.\n</untrusted_data>",
+ "san": {
+  "risk": 0,
+  "families": []
+ },
+ "pkt": null,
+ "gate": {
+  "wake": true,
+  "reasons": [
+   "material filing: winding_up"
+  ],
+  "anomaly_score": null
+ },
+ "mapping": {
+  "borrower_ids": [
+   "B03"
+  ],
+  "node_ids": [
+   "S01"
+  ],
+  "relevance": 0.8,
+  "rationale": "counterparty feeding borrowers B03"
+ },
+ "hit": {
+  "node_id": "S01",
+  "type": "counterparty",
+  "borrower_id": null
+ },
+ "verdict": {
+  "label": "CONFIRMED_RISK",
+  "evidence_score": 0.9,
+  "claims": [
+   {
+    "text": "Sinoforge Metals announces receipt of a winding-up petition and suspension of two smelting lines.",
+    "quote": "Sinoforge Metals announces receipt of a winding-up petition and suspension of two smelting lines.",
+    "source_id": "E17",
+    "timestamp": "2026-11-09",
+    "valid": true
+   }
+  ],
+  "contradictions": [],
+  "rationale": "MOCK heuristic verdict"
+ },
+ "sim": {
+  "severity": 0.57,
+  "portfolio_exposure": 1426.0,
+  "total_ear": 43.1505333,
+  "min_headroom_after": -0.0849230769230768,
+  "breached": [
+   "B03"
+  ],
+  "ear_share": 0.030259841023842916,
+  "new_breach": true,
+  "eroded_tight": true,
+  "whatif": {
+   "supplier": "S01",
+   "outage_days": 17.099999999999998,
+   "price_drop_pct": 0.0,
+   "revenue_drop": {
+    "B03": 0.2565
+   },
+   "covenants": {
+    "B03": {
+     "borrower": "B03",
+     "covenants": {
+      "current_ratio": {
+       "baseline": 1.6,
+       "shocked": 1.1896000000000002,
+       "limit": 1.3,
+       "headroom_before": 0.23076923076923078,
+       "headroom_after": -0.0849230769230768,
+       "breach": true,
+       "days_to_breach": 21.92982456140352
+      },
+      "interest_cover": {
+       "baseline": 3.8,
+       "shocked": 2.8253,
+       "limit": 2.5,
+       "headroom_before": 0.5199999999999999,
+       "headroom_after": 0.13011999999999996,
+       "breach": false,
+       "days_to_breach": null
+      },
+      "ltv": {
+       "baseline": 0.5,
+       "shocked": 0.5,
+       "limit": 0.65,
+       "headroom_before": 0.23076923076923078,
+       "headroom_after": 0.23076923076923078,
+       "breach": false,
+       "days_to_breach": null
+      }
+     },
+     "breach": true,
+     "min_headroom_before": 0.23076923076923078,
+     "min_headroom_after": -0.0849230769230768
+    }
+   },
+   "contagion": {
+    "source": "S01",
+    "severity": 0.57,
+    "per_node": {
+     "B03": {
+      "stress": 0.25649999999999995,
+      "ear": 35.91,
+      "paths": [
+       {
+        "path": [
+         "S01",
+         "B03"
+        ],
+        "stress": 0.2565
+       }
+      ]
+     },
+     "B05": {
+      "stress": 0.05386500000000005,
+      "ear": 6.086745000000006,
+      "paths": [
+       {
+        "path": [
+         "S01",
+         "B03",
+         "B05"
+        ],
+        "stress": 0.053865
+       }
+      ]
+     },
+     "B09": {
+      "stress": 0.007541099999999967,
+      "ear": 1.153788299999995,
+      "paths": [
+       {
+        "path": [
+         "S01",
+         "B03",
+         "B05",
+         "B09"
+        ],
+        "stress": 0.007541099999999999
+       }
+      ]
+     }
+    },
+    "total_ear": 43.1505333
+   },
+   "total_ear": 43.1505333,
+   "breached": [
+    "B03"
+   ]
+  }
+ },
+ "policy": {
+  "level": "L3",
+  "label": "Critical",
+  "push": true,
+  "recipient": "Head of Risk",
+  "sla": "immediate push",
+  "unverified": false,
+  "reasons": [
+   "CONFIRMED_RISK -> L2",
+   "post-shock covenant headroom -8.5% < 10%"
+  ],
+  "llm_disagreement": false,
+  "llm_level": null
+ },
+ "playbook": {
+  "level": "L3",
+  "actions": [
+   "urgent credit review meeting with management",
+   "raise monitoring frequency",
+   "request additional collateral",
+   "suspend undrawn availability",
+   "trigger special-inspection clause",
+   "escalate to Head of Risk"
+  ],
+  "narrative": "[L3] Critical: Sinoforge Metals. Evidence [1]: \"Sinoforge Metals announces receipt of a winding-up petition and suspension of two smelting lines.\" Modelled total exposure at risk HK$43.2m (3.0% of portfolio net exposure); minimum post-shock covenant headroom -8.5%. Proposed (recommend-only, needs human approval): urgent credit review meeting with management; raise monitoring frequency; request additional collateral; suspend undrawn availability; trigger special-inspection clause; escalate to Head of Risk.",
+  "citations": [
+   1
+  ],
+  "narrative_source": "template"
+ },
+ "notification": {
+  "event_id": "E17",
+  "level": "L3",
+  "recipient": "Head of Risk",
+  "pushed_at": "2026-11-09",
+  "sla": "immediate push",
+  "narrative": "[L3] Critical: Sinoforge Metals. Evidence [1]: \"Sinoforge Metals announces receipt of a winding-up petition and suspension of two smelting lines.\" Modelled total exposure at risk HK$43.2m (3.0% of portfolio net exposure); minimum post-shock covenant headroom -8.5%. Proposed (recommend-only, needs human approval): urgent credit review meeting with management; raise monitoring frequency; request additional collateral; suspend undrawn availability; trigger special-inspection clause; escalate to Head of Risk.",
+  "actions": [
+   "urgent credit review meeting with management",
+   "raise monitoring frequency",
+   "request additional collateral",
+   "suspend undrawn availability",
+   "trigger special-inspection clause",
+   "escalate to Head of Risk"
+  ]
+ },
+ "decision": {
+  "decision": "approve",
+  "simulated": true
+ },
+ "flags": [],
+ "latency_s": 0.038,
+ "llm_tokens_in": 412
+}

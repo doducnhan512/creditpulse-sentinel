@@ -1,0 +1,54 @@
+{
+ "event": {
+  "event_id": "E13",
+  "timestamp": "2026-11-11",
+  "entity_hint": "Pearl Delta Logistics",
+  "source_type": "news",
+  "source_tier": "local_press",
+  "truth_level": "L0",
+  "trap_type": "false_positive_trap",
+  "truth_rationale": "Recycled old news about a past, settled fine; nothing new.",
+  "earliest_detectable_date": "2026-11-11",
+  "split": "test",
+  "text": "[SYNTHETIC] Local press revisits a 2024 regulatory fine against Pearl Delta Logistics; the fine was settled and paid in 2024.",
+  "source": "Synthetic feed (fictional publisher)",
+  "is_synthetic": true
+ },
+ "clean": "[SYNTHETIC] Local press revisits a 2024 regulatory fine against Pearl Delta Logistics; the fine was settled and paid in 2024.",
+ "wrapped": "<untrusted_data source=\"E13\">\n[SYNTHETIC] Local press revisits a 2024 regulatory fine against Pearl Delta Logistics; the fine was settled and paid in 2024.\n</untrusted_data>",
+ "san": {
+  "risk": 0,
+  "families": []
+ },
+ "pkt": {
+  "anomaly_score": 0.1149,
+  "reason": "drawdown z=-2.6",
+  "components": {
+   "robust_z": 0.115,
+   "ewma_volume": 0.0,
+   "ewma_liquidity": 0.0,
+   "iforest": 0.0,
+   "delinquency": 0.0
+  },
+  "top_features": [
+   "drawdown",
+   "ln_vol_ratio",
+   "gap"
+  ],
+  "run_days": 0
+ },
+ "gate": {
+  "wake": false,
+  "reasons": [
+   "below threshold, no material filing"
+  ],
+  "anomaly_score": 0.1149
+ },
+ "flags": [],
+ "decision": {
+  "decision": "none",
+  "reason": "no human action required"
+ },
+ "latency_s": 0.479,
+ "llm_tokens_in": 0
+}

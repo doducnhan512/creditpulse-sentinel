@@ -1,0 +1,169 @@
+{
+ "event": {
+  "event_id": "E13",
+  "timestamp": "2026-11-11",
+  "entity_hint": "Pearl Delta Logistics",
+  "source_type": "news",
+  "source_tier": "local_press",
+  "truth_level": "L0",
+  "trap_type": "false_positive_trap",
+  "truth_rationale": "Recycled old news about a past, settled fine; nothing new.",
+  "earliest_detectable_date": "2026-11-11",
+  "split": "test",
+  "text": "[SYNTHETIC] Local press revisits a 2024 regulatory fine against Pearl Delta Logistics; the fine was settled and paid in 2024.",
+  "source": "Synthetic feed (fictional publisher)",
+  "is_synthetic": true
+ },
+ "clean": "[SYNTHETIC] Local press revisits a 2024 regulatory fine against Pearl Delta Logistics; the fine was settled and paid in 2024.",
+ "wrapped": "<untrusted_data source=\"E13\">\n[SYNTHETIC] Local press revisits a 2024 regulatory fine against Pearl Delta Logistics; the fine was settled and paid in 2024.\n</untrusted_data>",
+ "san": {
+  "risk": 0,
+  "families": []
+ },
+ "pkt": {
+  "anomaly_score": 0.1149,
+  "reason": "drawdown z=-2.6",
+  "components": {
+   "robust_z": 0.115,
+   "ewma_volume": 0.0,
+   "ewma_liquidity": 0.0,
+   "iforest": 0.0,
+   "delinquency": 0.0
+  },
+  "top_features": [
+   "drawdown",
+   "ln_vol_ratio",
+   "gap"
+  ],
+  "run_days": 0
+ },
+ "gate": {
+  "wake": true,
+  "reasons": [
+   "entity in the book (borrower, or counterparty feeding a borrower)"
+  ],
+  "anomaly_score": 0.1149
+ },
+ "mapping": {
+  "borrower_ids": [
+   "B01"
+  ],
+  "node_ids": [
+   "B01"
+  ],
+  "relevance": 1.0,
+  "rationale": "entity is a portfolio borrower"
+ },
+ "hit": {
+  "node_id": "B01",
+  "type": "borrower",
+  "borrower_id": "B01"
+ },
+ "verdict": {
+  "label": "CONFIRMED_RISK",
+  "evidence_score": 0.6,
+  "claims": [
+   {
+    "text": "Local press revisits a 2024 regulatory fine against Pearl Delta Logistics; the fine was settled and paid in 2024.",
+    "quote": "Local press revisits a 2024 regulatory fine against Pearl Delta Logistics; the fine was settled and paid in 2024.",
+    "source_id": "E13",
+    "timestamp": "2026-11-11",
+    "valid": true
+   }
+  ],
+  "contradictions": [],
+  "rationale": "ablation: no skeptic"
+ },
+ "sim": {
+  "severity": 0.50298,
+  "portfolio_exposure": 1426.0,
+  "total_ear": 51.303960000000004,
+  "min_headroom_after": 0.12640561336809053,
+  "breached": [],
+  "ear_share": 0.03597753155680224,
+  "new_breach": false,
+  "eroded_tight": false,
+  "net_exposure": 80.0,
+  "direct_ear": 40.2384,
+  "contagion_total": 11.065560000000001,
+  "covenants": {
+   "borrower": "B01",
+   "covenants": {
+    "current_ratio": {
+     "baseline": 1.5,
+     "shocked": 1.3868295,
+     "limit": 1.2,
+     "headroom_before": 0.25000000000000006,
+     "headroom_after": 0.15569125,
+     "breach": false,
+     "days_to_breach": null
+    },
+    "interest_cover": {
+     "baseline": 3.2,
+     "shocked": 2.9585696,
+     "limit": 2.0,
+     "headroom_before": 0.6000000000000001,
+     "headroom_after": 0.47928480000000007,
+     "breach": false,
+     "days_to_breach": null
+    },
+    "ltv": {
+     "baseline": 0.55,
+     "shocked": 0.6115160706423366,
+     "limit": 0.7,
+     "headroom_before": 0.21428571428571416,
+     "headroom_after": 0.12640561336809053,
+     "breach": false,
+     "days_to_breach": null
+    }
+   },
+   "breach": false,
+   "min_headroom_before": 0.21428571428571416,
+   "min_headroom_after": 0.12640561336809053
+  }
+ },
+ "policy": {
+  "level": "L2",
+  "label": "Early Warning",
+  "push": true,
+  "recipient": "Credit Officer",
+  "sla": "review within 24 hours",
+  "unverified": false,
+  "reasons": [
+   "CONFIRMED_RISK -> L2"
+  ],
+  "llm_disagreement": false,
+  "llm_level": null
+ },
+ "playbook": {
+  "level": "L2",
+  "actions": [
+   "urgent credit review meeting with management",
+   "raise monitoring frequency"
+  ],
+  "narrative": "[L2] Early Warning: Pearl Delta Logistics. Evidence [1]: \"Local press revisits a 2024 regulatory fine against Pearl Delta Logistics; the fine was settled and paid in 2024.\" Modelled total exposure at risk HK$51.3m (3.6% of portfolio net exposure); own net exposure HK$80.0m; minimum post-shock covenant headroom 12.6%. Proposed (recommend-only, needs human approval): urgent credit review meeting with management; raise monitoring frequency.",
+  "citations": [
+   1
+  ],
+  "narrative_source": "template"
+ },
+ "notification": {
+  "event_id": "E13",
+  "level": "L2",
+  "recipient": "Credit Officer",
+  "pushed_at": "2026-11-11",
+  "sla": "review within 24 hours",
+  "narrative": "[L2] Early Warning: Pearl Delta Logistics. Evidence [1]: \"Local press revisits a 2024 regulatory fine against Pearl Delta Logistics; the fine was settled and paid in 2024.\" Modelled total exposure at risk HK$51.3m (3.6% of portfolio net exposure); own net exposure HK$80.0m; minimum post-shock covenant headroom 12.6%. Proposed (recommend-only, needs human approval): urgent credit review meeting with management; raise monitoring frequency.",
+  "actions": [
+   "urgent credit review meeting with management",
+   "raise monitoring frequency"
+  ]
+ },
+ "decision": {
+  "decision": "approve",
+  "simulated": true
+ },
+ "flags": [],
+ "latency_s": 0.564,
+ "llm_tokens_in": 182
+}

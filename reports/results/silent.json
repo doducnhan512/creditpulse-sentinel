@@ -1,0 +1,53 @@
+{
+ "planted": {
+  "B06": {
+   "planted_start": 50,
+   "scan_from": 60,
+   "first_alert": 60,
+   "lag_days": 0,
+   "detected": true
+  },
+  "B09": {
+   "planted_start": 70,
+   "scan_from": 70,
+   "first_alert": 79,
+   "lag_days": 9,
+   "detected": true
+  },
+  "B08": {
+   "planted_start": 80,
+   "scan_from": 80,
+   "first_alert": 83,
+   "lag_days": 3,
+   "detected": true
+  },
+  "B04": {
+   "planted_start": 78,
+   "scan_from": 78,
+   "first_alert": 82,
+   "lag_days": 4,
+   "detected": true
+  },
+  "B01": {
+   "planted_start": 75,
+   "scan_from": 75,
+   "first_alert": null,
+   "lag_days": null,
+   "detected": false
+  },
+  "B07": {
+   "planted_start": 85,
+   "scan_from": 85,
+   "first_alert": null,
+   "lag_days": null,
+   "detected": false
+  }
+ },
+ "detected": 4,
+ "n_planted": 6,
+ "calm_borrower_days": 208,
+ "false_alert_days": 0,
+ "false_alert_rate": 0.0,
+ "alert_borrower_days_total": 56,
+ "note": "ground truth = planted anomalies authored by the system designer (synthetic); B06 started before the scan window"
+}

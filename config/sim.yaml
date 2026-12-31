@@ -1,0 +1,13 @@
+# Illustrative modelling assumptions, NOT a regulatory capital calculation.
+ccf: 0.5              # credit conversion factor on undrawn commitments
+decay: 0.7            # extra attenuation per hop after the first
+max_hops: 3
+horizon_days: 30      # shocked covenant values are assumed reached linearly over this horizon
+severity:             # source severity = clip(base[verdict] * (0.5 + 0.5*evidence) + 0.2*anomaly, 0, 1)
+  base: {CONFIRMED_RISK: 0.6, CONTRADICTION_ALERT: 0.5, UNCONFIRMED_RUMOR: 0.2, INSUFFICIENT_EVIDENCE: 0.2, NOISE: 0.0}
+  anomaly_weight: 0.2
+# How a text-derived source severity becomes a shock (illustrative assumptions).
+shock:
+  borrower_revenue_scale: 0.15    # revenue_drop = severity * scale for a directly affected borrower
+  borrower_collateral_scale: 0.2  # collateral_drop = severity * scale if pledged_share_flag
+  counterparty_outage_days: 30    # outage_days = severity * this, fed to run_whatif

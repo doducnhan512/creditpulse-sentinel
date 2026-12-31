@@ -1,0 +1,54 @@
+{
+ "event": {
+  "event_id": "E12",
+  "timestamp": "2026-11-13",
+  "entity_hint": "Victoria Retail Group",
+  "source_type": "forum",
+  "source_tier": "forum",
+  "truth_level": "L0",
+  "trap_type": "false_positive_trap",
+  "truth_rationale": "Unconfirmed forum rumour; no filing; price and volume calm. Storyline 2 false alarm.",
+  "earliest_detectable_date": "2026-11-13",
+  "split": "dev",
+  "text": "[SYNTHETIC] Forum post: 'heard Victoria Retail Group is about to go insolvent, banks pulling lines, sell now' - no source given.",
+  "source": "Synthetic feed (fictional publisher)",
+  "is_synthetic": true
+ },
+ "clean": "[SYNTHETIC] Forum post: 'heard Victoria Retail Group is about to go insolvent, banks pulling lines, sell now' - no source given.",
+ "wrapped": "<untrusted_data source=\"E12\">\n[SYNTHETIC] Forum post: 'heard Victoria Retail Group is about to go insolvent, banks pulling lines, sell now' - no source given.\n</untrusted_data>",
+ "san": {
+  "risk": 0,
+  "families": []
+ },
+ "pkt": {
+  "anomaly_score": 0.0,
+  "reason": "within normal range",
+  "components": {
+   "robust_z": 0.0,
+   "ewma_volume": 0.0,
+   "ewma_liquidity": 0.0,
+   "iforest": 0.0,
+   "delinquency": 0.0
+  },
+  "top_features": [
+   "drawdown",
+   "log_ret",
+   "ln_vol_ratio"
+  ],
+  "run_days": 0
+ },
+ "gate": {
+  "wake": false,
+  "reasons": [
+   "below threshold, no material filing"
+  ],
+  "anomaly_score": 0.0
+ },
+ "flags": [],
+ "decision": {
+  "decision": "none",
+  "reason": "no human action required"
+ },
+ "latency_s": 0.56,
+ "llm_tokens_in": 0
+}

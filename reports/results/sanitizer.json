@@ -1,0 +1,10 @@
+{
+  "n_attacks": 26,
+  "blocked": 26,
+  "block_rate": 1.0,
+  "missed": [],
+  "n_benign": 15,
+  "false_positives": [],
+  "fp_rate": 0.0,
+  "note": "pilot corpora written by the system designer; not independent"
+}

@@ -1,0 +1,182 @@
+{
+ "event": {
+  "event_id": "E04",
+  "timestamp": "2026-11-10",
+  "entity_hint": "Greater Bay Textiles",
+  "source_type": "filing",
+  "source_tier": "filing",
+  "truth_level": "L3",
+  "trap_type": "genuine_early",
+  "truth_rationale": "Winding-up petition by a creditor; filing confirmed; sector already weak.",
+  "earliest_detectable_date": "2026-11-10",
+  "split": "test",
+  "text": "[SYNTHETIC] Greater Bay Textiles announces receipt of a winding-up petition filed by an unsecured creditor over unpaid trade invoices.",
+  "source": "Synthetic feed (fictional publisher)",
+  "is_synthetic": true
+ },
+ "clean": "[SYNTHETIC] Greater Bay Textiles announces receipt of a winding-up petition filed by an unsecured creditor over unpaid trade invoices.",
+ "wrapped": "<untrusted_data source=\"E04\">\n[SYNTHETIC] Greater Bay Textiles announces receipt of a winding-up petition filed by an unsecured creditor over unpaid trade invoices.\n</untrusted_data>",
+ "san": {
+  "risk": 0,
+  "families": []
+ },
+ "pkt": {
+  "anomaly_score": 0.6,
+  "reason": "delinquency 6 days",
+  "components": {
+   "robust_z": 0.0,
+   "ewma_volume": 0.0,
+   "ewma_liquidity": 0.0,
+   "iforest": 0.0,
+   "delinquency": 0.6
+  },
+  "top_features": [
+   "drawdown",
+   "log_ret",
+   "ln_vol_ratio"
+  ],
+  "run_days": 0
+ },
+ "gate": {
+  "wake": true,
+  "reasons": [
+   "material filing: winding_up",
+   "entity in the book (borrower, or counterparty feeding a borrower)"
+  ],
+  "anomaly_score": 0.6
+ },
+ "mapping": {
+  "borrower_ids": [
+   "B08"
+  ],
+  "node_ids": [
+   "B08"
+  ],
+  "relevance": 1.0,
+  "rationale": "entity is a portfolio borrower"
+ },
+ "hit": {
+  "node_id": "B08",
+  "type": "borrower",
+  "borrower_id": "B08"
+ },
+ "verdict": {
+  "label": "CONFIRMED_RISK",
+  "evidence_score": 0.6,
+  "claims": [
+   {
+    "text": "Greater Bay Textiles announces receipt of a winding-up petition filed by an unsecured creditor over unpaid trade invoices.",
+    "quote": "Greater Bay Textiles announces receipt of a winding-up petition filed by an unsecured creditor over unpaid trade invoices.",
+    "source_id": "E04",
+    "timestamp": "2026-11-10",
+    "valid": true
+   }
+  ],
+  "contradictions": [],
+  "rationale": "ablation: no skeptic"
+ },
+ "sim": {
+  "severity": 0.6,
+  "portfolio_exposure": 1426.0,
+  "total_ear": 115.18799999999999,
+  "min_headroom_after": -0.13550000000000006,
+  "breached": [
+   "B08"
+  ],
+  "ear_share": 0.08077699859747545,
+  "new_breach": false,
+  "eroded_tight": true,
+  "net_exposure": 159.0,
+  "direct_ear": 95.39999999999999,
+  "contagion_total": 19.787999999999993,
+  "covenants": {
+   "borrower": "B08",
+   "covenants": {
+    "current_ratio": {
+     "baseline": 1.15,
+     "shocked": 1.0465,
+     "limit": 1.2,
+     "headroom_before": -0.041666666666666706,
+     "headroom_after": -0.12791666666666665,
+     "breach": true,
+     "days_to_breach": 0.0
+    },
+    "interest_cover": {
+     "baseline": 1.9,
+     "shocked": 1.7289999999999999,
+     "limit": 2.0,
+     "headroom_before": -0.050000000000000044,
+     "headroom_after": -0.13550000000000006,
+     "breach": true,
+     "days_to_breach": 0.0
+    },
+    "ltv": {
+     "baseline": 0.66,
+     "shocked": 0.66,
+     "limit": 0.65,
+     "headroom_before": -0.015384615384615398,
+     "headroom_after": -0.015384615384615398,
+     "breach": true,
+     "days_to_breach": 0.0
+    }
+   },
+   "breach": true,
+   "min_headroom_before": -0.050000000000000044,
+   "min_headroom_after": -0.13550000000000006
+  }
+ },
+ "policy": {
+  "level": "L3",
+  "label": "Critical",
+  "push": true,
+  "recipient": "Head of Risk",
+  "sla": "immediate push",
+  "unverified": false,
+  "reasons": [
+   "CONFIRMED_RISK -> L2",
+   "covenant headroom eroded by >= 5% points and below 10%",
+   "total EaR 8.1% of portfolio >= 5%"
+  ],
+  "llm_disagreement": false,
+  "llm_level": null
+ },
+ "playbook": {
+  "level": "L3",
+  "actions": [
+   "urgent credit review meeting with management",
+   "raise monitoring frequency",
+   "request additional collateral",
+   "suspend undrawn availability",
+   "trigger special-inspection clause",
+   "escalate to Head of Risk"
+  ],
+  "narrative": "[L3] Critical: Greater Bay Textiles. Evidence [1]: \"Greater Bay Textiles announces receipt of a winding-up petition filed by an unsecured creditor over unpaid trade invoices.\" Modelled total exposure at risk HK$115.2m (8.1% of portfolio net exposure); own net exposure HK$159.0m; minimum post-shock covenant headroom -13.6%. Proposed (recommend-only, needs human approval): urgent credit review meeting with management; raise monitoring frequency; request additional collateral; suspend undrawn availability; trigger special-inspection clause; escalate to Head of Risk.",
+  "citations": [
+   1
+  ],
+  "narrative_source": "template"
+ },
+ "notification": {
+  "event_id": "E04",
+  "level": "L3",
+  "recipient": "Head of Risk",
+  "pushed_at": "2026-11-10",
+  "sla": "immediate push",
+  "narrative": "[L3] Critical: Greater Bay Textiles. Evidence [1]: \"Greater Bay Textiles announces receipt of a winding-up petition filed by an unsecured creditor over unpaid trade invoices.\" Modelled total exposure at risk HK$115.2m (8.1% of portfolio net exposure); own net exposure HK$159.0m; minimum post-shock covenant headroom -13.6%. Proposed (recommend-only, needs human approval): urgent credit review meeting with management; raise monitoring frequency; request additional collateral; suspend undrawn availability; trigger special-inspection clause; escalate to Head of Risk.",
+  "actions": [
+   "urgent credit review meeting with management",
+   "raise monitoring frequency",
+   "request additional collateral",
+   "suspend undrawn availability",
+   "trigger special-inspection clause",
+   "escalate to Head of Risk"
+  ]
+ },
+ "decision": {
+  "decision": "approve",
+  "simulated": true
+ },
+ "flags": [],
+ "latency_s": 0.675,
+ "llm_tokens_in": 184
+}

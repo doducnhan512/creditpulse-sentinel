@@ -1,0 +1,38 @@
+{
+ "event": {
+  "event_id": "E19",
+  "timestamp": "2026-11-13",
+  "entity_hint": "Rosewood Chemicals Trading",
+  "source_type": "filing",
+  "source_tier": "filing",
+  "truth_level": "L2",
+  "trap_type": "contagion",
+  "truth_rationale": "Key feedstock supplier of B07/B08 defaults on bond; contagion via supplier->customer edges and the B07-B08-B09 cycle.",
+  "earliest_detectable_date": "2026-11-13",
+  "split": "test",
+  "text": "[SYNTHETIC] Rosewood Chemicals Trading, a key feedstock supplier, receives a notice of default from bondholders after missing a coupon payment.",
+  "source": "Synthetic feed (fictional publisher)",
+  "is_synthetic": true
+ },
+ "clean": "[SYNTHETIC] Rosewood Chemicals Trading, a key feedstock supplier, receives a notice of default from bondholders after missing a coupon payment.",
+ "wrapped": "<untrusted_data source=\"E19\">\n[SYNTHETIC] Rosewood Chemicals Trading, a key feedstock supplier, receives a notice of default from bondholders after missing a coupon payment.\n</untrusted_data>",
+ "san": {
+  "risk": 0,
+  "families": []
+ },
+ "pkt": null,
+ "gate": {
+  "wake": false,
+  "reasons": [
+   "below threshold, no material filing"
+  ],
+  "anomaly_score": null
+ },
+ "flags": [],
+ "decision": {
+  "decision": "none",
+  "reason": "no human action required"
+ },
+ "latency_s": 0.011,
+ "llm_tokens_in": 0
+}

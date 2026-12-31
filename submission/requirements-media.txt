@@ -1,0 +1,2 @@
+# Optional dependency for the demo video build only. Not required to run the app.
+imageio-ffmpeg==0.8.2

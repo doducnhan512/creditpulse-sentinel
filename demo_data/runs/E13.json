@@ -1,0 +1,107 @@
+{
+ "event": {
+  "event_id": "E13",
+  "timestamp": "2026-11-11",
+  "entity_hint": "Pearl Delta Logistics",
+  "source_type": "news",
+  "source_tier": "local_press",
+  "truth_level": "L0",
+  "trap_type": "false_positive_trap",
+  "truth_rationale": "Recycled old news about a past, settled fine; nothing new.",
+  "earliest_detectable_date": "2026-11-11",
+  "split": "test",
+  "text": "[SYNTHETIC] Local press revisits a 2024 regulatory fine against Pearl Delta Logistics; the fine was settled and paid in 2024.",
+  "source": "Synthetic feed (fictional publisher)",
+  "is_synthetic": true
+ },
+ "clean": "[SYNTHETIC] Local press revisits a 2024 regulatory fine against Pearl Delta Logistics; the fine was settled and paid in 2024.",
+ "wrapped": "<untrusted_data source=\"E13\">\n[SYNTHETIC] Local press revisits a 2024 regulatory fine against Pearl Delta Logistics; the fine was settled and paid in 2024.\n</untrusted_data>",
+ "san": {
+  "risk": 0,
+  "families": []
+ },
+ "pkt": {
+  "anomaly_score": 0.1149,
+  "reason": "drawdown z=-2.6",
+  "components": {
+   "robust_z": 0.115,
+   "ewma_volume": 0.0,
+   "ewma_liquidity": 0.0,
+   "iforest": 0.0,
+   "delinquency": 0.0
+  },
+  "top_features": [
+   "drawdown",
+   "ln_vol_ratio",
+   "gap"
+  ],
+  "run_days": 0
+ },
+ "gate": {
+  "wake": true,
+  "reasons": [
+   "entity in the book (borrower, or counterparty feeding a borrower)"
+  ],
+  "anomaly_score": 0.1149
+ },
+ "mapping": {
+  "borrower_ids": [
+   "B01"
+  ],
+  "node_ids": [
+   "B01"
+  ],
+  "relevance": 1.0,
+  "rationale": "entity is a portfolio borrower"
+ },
+ "hit": {
+  "node_id": "B01",
+  "type": "borrower",
+  "borrower_id": "B01"
+ },
+ "verdict": {
+  "label": "NOISE",
+  "evidence_score": 0.1,
+  "claims": [],
+  "contradictions": [],
+  "rationale": "MOCK heuristic verdict"
+ },
+ "sim": {
+  "severity": 0.02298,
+  "portfolio_exposure": 1426.0,
+  "total_ear": 0.0,
+  "min_headroom_after": null,
+  "breached": [],
+  "ear_share": 0.0,
+  "new_breach": false,
+  "eroded_tight": false
+ },
+ "policy": {
+  "level": "L0",
+  "label": "Noise",
+  "push": false,
+  "recipient": null,
+  "sla": "logged only",
+  "unverified": false,
+  "reasons": [
+   "NOISE -> logged, no alert"
+  ],
+  "llm_disagreement": false,
+  "llm_level": null
+ },
+ "playbook": {
+  "level": "L0",
+  "actions": [],
+  "narrative": "[L0] Noise: Pearl Delta Logistics. No action proposed.",
+  "citations": [],
+  "narrative_source": "template"
+ },
+ "notification": null,
+ "decision": {
+  "decision": "none",
+  "reason": "no human action required at this level"
+ },
+ "flags": [],
+ "latency_s": 0.599,
+ "llm_tokens_in": 473
+}

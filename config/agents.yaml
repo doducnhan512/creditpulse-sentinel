@@ -1,0 +1,18 @@
+# Agent registry (Know-Your-Agent style). Every agent is recommend-only: none may send, approve or change policy.
+agents:
+  entity_mapper:
+    role: Map an event to borrowers and graph nodes and judge relevance
+    allowed_tools: [lookup_entity, graph_neighbors]
+    authority: recommend-only
+  skeptic:
+    role: Cross-verify claims, suppress false positives, flag contradictions
+    allowed_tools: [read_source, read_hard_signals]
+    authority: recommend-only
+  simulator:
+    role: Compute exposure, contagion and covenant effects through deterministic tools
+    allowed_tools: [net_exposure, direct_ear, contagion_ear, covenant_breach_distance, run_whatif]
+    authority: recommend-only
+  playbook:
+    role: Propose actions from the fixed menu and draft the cited narrative
+    allowed_tools: [propose_actions, draft_narrative]
+    authority: recommend-only

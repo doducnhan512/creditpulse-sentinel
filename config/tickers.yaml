@@ -1,0 +1,6 @@
+# Optional research input. Intentionally empty: no real issuer has been verified and mapped to this synthetic book.
+# Before fetching, add verified exchange symbols and source URLs. Keep this data separate from the synthetic benchmark.
+period_days: 400
+tickers: []
+# Example entry (format only, not a claim about any company):
+# - {code: "0000.HK", role: control, sector: "Example", source_url: ""}

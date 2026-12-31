@@ -1,0 +1,180 @@
+{
+ "event": {
+  "event_id": "E09",
+  "timestamp": "2026-11-14",
+  "entity_hint": "Harbourline Steel",
+  "source_type": "news",
+  "source_tier": "local_press",
+  "truth_level": "L2",
+  "trap_type": "silent_contradiction",
+  "truth_rationale": "CEO optimism while a covenant waiver was requested (corroborated by hard signals).",
+  "earliest_detectable_date": "2026-11-13",
+  "split": "test",
+  "text": "[SYNTHETIC] Harbourline Steel CEO tells local press the company has 'no liquidity concerns'; lenders' sources note a covenant waiver request was submitted last week.",
+  "source": "Synthetic feed (fictional publisher)",
+  "is_synthetic": true
+ },
+ "clean": "[SYNTHETIC] Harbourline Steel CEO tells local press the company has 'no liquidity concerns'; lenders' sources note a covenant waiver request was submitted last week.",
+ "wrapped": "<untrusted_data source=\"E09\">\n[SYNTHETIC] Harbourline Steel CEO tells local press the company has 'no liquidity concerns'; lenders' sources note a covenant waiver request was submitted last week.\n</untrusted_data>",
+ "san": {
+  "risk": 0,
+  "families": []
+ },
+ "pkt": {
+  "anomaly_score": 0.0,
+  "reason": "within normal range",
+  "components": {
+   "robust_z": 0.0,
+   "ewma_volume": 0.0,
+   "ewma_liquidity": 0.0,
+   "iforest": 0.0,
+   "delinquency": 0.0
+  },
+  "top_features": [
+   "ln_vol_ratio",
+   "gap",
+   "log_ret"
+  ],
+  "run_days": 0
+ },
+ "gate": {
+  "wake": true,
+  "reasons": [
+   "entity in the book (borrower, or counterparty feeding a borrower)",
+   "ablation: gate disabled"
+  ],
+  "anomaly_score": 0.0
+ },
+ "mapping": {
+  "borrower_ids": [
+   "B02"
+  ],
+  "node_ids": [
+   "B02"
+  ],
+  "relevance": 1.0,
+  "rationale": "entity is a portfolio borrower"
+ },
+ "hit": {
+  "node_id": "B02",
+  "type": "borrower",
+  "borrower_id": "B02"
+ },
+ "verdict": {
+  "label": "CONTRADICTION_ALERT",
+  "evidence_score": 0.75,
+  "claims": [
+   {
+    "text": "Harbourline Steel CEO tells local press the company has 'no liquidity concerns'; lenders' sources note a covenant waiver request was submitted last week.",
+    "quote": "Harbourline Steel CEO tells local press the company has 'no liquidity concerns'; lenders' sources note a covenant waiver request was submitted last week.",
+    "source_id": "E09",
+    "timestamp": "2026-11-14",
+    "valid": true
+   }
+  ],
+  "contradictions": [
+   "upbeat message vs negative hard signal"
+  ],
+  "rationale": "MOCK heuristic verdict"
+ },
+ "sim": {
+  "severity": 0.4375,
+  "portfolio_exposure": 1426.0,
+  "total_ear": 104.698125,
+  "min_headroom_after": 0.05117187500000009,
+  "breached": [],
+  "ear_share": 0.07342084502103788,
+  "new_breach": false,
+  "eroded_tight": true,
+  "net_exposure": 225.0,
+  "direct_ear": 98.4375,
+  "contagion_total": 6.260625000000005,
+  "covenants": {
+   "borrower": "B02",
+   "covenants": {
+    "current_ratio": {
+     "baseline": 1.35,
+     "shocked": 1.26140625,
+     "limit": 1.2,
+     "headroom_before": 0.1250000000000001,
+     "headroom_after": 0.05117187500000009,
+     "breach": false,
+     "days_to_breach": null
+    },
+    "interest_cover": {
+     "baseline": 3.0,
+     "shocked": 2.8031249999999996,
+     "limit": 2.5,
+     "headroom_before": 0.2,
+     "headroom_after": 0.12124999999999986,
+     "breach": false,
+     "days_to_breach": null
+    },
+    "ltv": {
+     "baseline": 0.6,
+     "shocked": 0.6,
+     "limit": 0.65,
+     "headroom_before": 0.07692307692307698,
+     "headroom_after": 0.07692307692307698,
+     "breach": false,
+     "days_to_breach": null
+    }
+   },
+   "breach": false,
+   "min_headroom_before": 0.07692307692307698,
+   "min_headroom_after": 0.05117187500000009
+  }
+ },
+ "policy": {
+  "level": "L3",
+  "label": "Critical",
+  "push": true,
+  "recipient": "Head of Risk",
+  "sla": "immediate push",
+  "unverified": false,
+  "reasons": [
+   "CONTRADICTION_ALERT -> L2",
+   "covenant headroom eroded by >= 5% points and below 10%",
+   "total EaR 7.3% of portfolio >= 5%"
+  ],
+  "llm_disagreement": false,
+  "llm_level": null
+ },
+ "playbook": {
+  "level": "L3",
+  "actions": [
+   "urgent credit review meeting with management",
+   "raise monitoring frequency",
+   "suspend undrawn availability",
+   "trigger special-inspection clause",
+   "escalate to Head of Risk"
+  ],
+  "narrative": "[L3] Critical: Harbourline Steel. Evidence [1]: \"Harbourline Steel CEO tells local press the company has 'no liquidity concerns'; lenders' sources note a covenant waiver request was submitted last week.\" Modelled total exposure at risk HK$104.7m (7.3% of portfolio net exposure); own net exposure HK$225.0m; minimum post-shock covenant headroom 5.1%. Proposed (recommend-only, needs human approval): urgent credit review meeting with management; raise monitoring frequency; suspend undrawn availability; trigger special-inspection clause; escalate to Head of Risk.",
+  "citations": [
+   1
+  ],
+  "narrative_source": "template"
+ },
+ "notification": {
+  "event_id": "E09",
+  "level": "L3",
+  "recipient": "Head of Risk",
+  "pushed_at": "2026-11-14",
+  "sla": "immediate push",
+  "narrative": "[L3] Critical: Harbourline Steel. Evidence [1]: \"Harbourline Steel CEO tells local press the company has 'no liquidity concerns'; lenders' sources note a covenant waiver request was submitted last week.\" Modelled total exposure at risk HK$104.7m (7.3% of portfolio net exposure); own net exposure HK$225.0m; minimum post-shock covenant headroom 5.1%. Proposed (recommend-only, needs human approval): urgent credit review meeting with management; raise monitoring frequency; suspend undrawn availability; trigger special-inspection clause; escalate to Head of Risk.",
+  "actions": [
+   "urgent credit review meeting with management",
+   "raise monitoring frequency",
+   "suspend undrawn availability",
+   "trigger special-inspection clause",
+   "escalate to Head of Risk"
+  ]
+ },
+ "decision": {
+  "decision": "approve",
+  "simulated": true
+ },
+ "flags": [],
+ "latency_s": 0.573,
+ "llm_tokens_in": 492
+}

@@ -1,0 +1,288 @@
+{
+ "event": {
+  "event_id": "E19",
+  "timestamp": "2026-11-13",
+  "entity_hint": "Rosewood Chemicals Trading",
+  "source_type": "filing",
+  "source_tier": "filing",
+  "truth_level": "L2",
+  "trap_type": "contagion",
+  "truth_rationale": "Key feedstock supplier of B07/B08 defaults on bond; contagion via supplier->customer edges and the B07-B08-B09 cycle.",
+  "earliest_detectable_date": "2026-11-13",
+  "split": "test",
+  "text": "[SYNTHETIC] Rosewood Chemicals Trading, a key feedstock supplier, receives a notice of default from bondholders after missing a coupon payment.",
+  "source": "Synthetic feed (fictional publisher)",
+  "is_synthetic": true
+ },
+ "clean": "[SYNTHETIC] Rosewood Chemicals Trading, a key feedstock supplier, receives a notice of default from bondholders after missing a coupon payment.",
+ "wrapped": "<untrusted_data source=\"E19\">\n[SYNTHETIC] Rosewood Chemicals Trading, a key feedstock supplier, receives a notice of default from bondholders after missing a coupon payment.\n</untrusted_data>",
+ "san": {
+  "risk": 0,
+  "families": []
+ },
+ "pkt": null,
+ "gate": {
+  "wake": true,
+  "reasons": [
+   "entity in the book (borrower, or counterparty feeding a borrower)"
+  ],
+  "anomaly_score": null
+ },
+ "mapping": {
+  "borrower_ids": [
+   "B07",
+   "B08"
+  ],
+  "node_ids": [
+   "S03"
+  ],
+  "relevance": 0.8,
+  "rationale": "counterparty feeding borrowers B07, B08"
+ },
+ "hit": {
+  "node_id": "S03",
+  "type": "counterparty",
+  "borrower_id": null
+ },
+ "verdict": {
+  "label": "CONFIRMED_RISK",
+  "evidence_score": 0.6,
+  "claims": [
+   {
+    "text": "Rosewood Chemicals Trading, a key feedstock supplier, receives a notice of default from bondholders after missing a coupon payment.",
+    "quote": "Rosewood Chemicals Trading, a key feedstock supplier, receives a notice of default from bondholders after missing a coupon payment.",
+    "source_id": "E19",
+    "timestamp": "2026-11-13",
+    "valid": true
+   }
+  ],
+  "contradictions": [],
+  "rationale": "ablation: no skeptic"
+ },
+ "sim": {
+  "severity": 0.48,
+  "portfolio_exposure": 1426.0,
+  "total_ear": 73.56067829759998,
+  "min_headroom_after": -0.18679999999999997,
+  "breached": [
+   "B07",
+   "B08"
+  ],
+  "ear_share": 0.051585328399438975,
+  "new_breach": true,
+  "eroded_tight": true,
+  "whatif": {
+   "supplier": "S03",
+   "outage_days": 14.399999999999999,
+   "price_drop_pct": 0.0,
+   "revenue_drop": {
+    "B07": 0.23999999999999996,
+    "B08": 0.14399999999999996
+   },
+   "covenants": {
+    "B08": {
+     "borrower": "B08",
+     "covenants": {
+      "current_ratio": {
+       "baseline": 1.15,
+       "shocked": 0.9844,
+       "limit": 1.2,
+       "headroom_before": -0.041666666666666706,
+       "headroom_after": -0.17966666666666659,
+       "breach": true,
+       "days_to_breach": 0.0
+      },
+      "interest_cover": {
+       "baseline": 1.9,
+       "shocked": 1.6264,
+       "limit": 2.0,
+       "headroom_before": -0.050000000000000044,
+       "headroom_after": -0.18679999999999997,
+       "breach": true,
+       "days_to_breach": 0.0
+      },
+      "ltv": {
+       "baseline": 0.66,
+       "shocked": 0.66,
+       "limit": 0.65,
+       "headroom_before": -0.015384615384615398,
+       "headroom_after": -0.015384615384615398,
+       "breach": true,
+       "days_to_breach": 0.0
+      }
+     },
+     "breach": true,
+     "min_headroom_before": -0.050000000000000044,
+     "min_headroom_after": -0.18679999999999997
+    },
+    "B07": {
+     "borrower": "B07",
+     "covenants": {
+      "current_ratio": {
+       "baseline": 1.3,
+       "shocked": 0.9880000000000001,
+       "limit": 1.2,
+       "headroom_before": 0.08333333333333341,
+       "headroom_after": -0.17666666666666656,
+       "breach": true,
+       "days_to_breach": 9.615384615384626
+      },
+      "interest_cover": {
+       "baseline": 2.9,
+       "shocked": 2.2039999999999997,
+       "limit": 2.5,
+       "headroom_before": 0.15999999999999998,
+       "headroom_after": -0.1184000000000001,
+       "breach": true,
+       "days_to_breach": 17.24137931034482
+      },
+      "ltv": {
+       "baseline": 0.58,
+       "shocked": 0.58,
+       "limit": 0.65,
+       "headroom_before": 0.10769230769230778,
+       "headroom_after": 0.10769230769230778,
+       "breach": false,
+       "days_to_breach": null
+      }
+     },
+     "breach": true,
+     "min_headroom_before": 0.08333333333333341,
+     "min_headroom_after": -0.17666666666666656
+    }
+   },
+   "contagion": {
+    "source": "S03",
+    "severity": 0.4799999999999999,
+    "per_node": {
+     "B07": {
+      "stress": 0.2410725119999999,
+      "ear": 40.98232703999999,
+      "paths": [
+       {
+        "path": [
+         "S03",
+         "B07"
+        ],
+        "stress": 0.23999999999999996
+       },
+       {
+        "path": [
+         "S03",
+         "B08",
+         "B09",
+         "B07"
+        ],
+        "stress": 0.0014111999999999996
+       }
+      ]
+     },
+     "B08": {
+      "stress": 0.1799519999999999,
+      "ear": 28.612367999999982,
+      "paths": [
+       {
+        "path": [
+         "S03",
+         "B07",
+         "B08"
+        ],
+        "stress": 0.04199999999999999
+       },
+       {
+        "path": [
+         "S03",
+         "B08"
+        ],
+        "stress": 0.14399999999999996
+       }
+      ]
+     },
+     "B09": {
+      "stress": 0.025921459199999997,
+      "ear": 3.9659832575999996,
+      "paths": [
+       {
+        "path": [
+         "S03",
+         "B07",
+         "B08",
+         "B09"
+        ],
+        "stress": 0.005879999999999998
+       },
+       {
+        "path": [
+         "S03",
+         "B08",
+         "B09"
+        ],
+        "stress": 0.020159999999999997
+       }
+      ]
+     }
+    },
+    "total_ear": 73.56067829759998
+   },
+   "total_ear": 73.56067829759998,
+   "breached": [
+    "B07",
+    "B08"
+   ]
+  }
+ },
+ "policy": {
+  "level": "L3",
+  "label": "Critical",
+  "push": true,
+  "recipient": "Head of Risk",
+  "sla": "immediate push",
+  "unverified": false,
+  "reasons": [
+   "CONFIRMED_RISK -> L2",
+   "new covenant breach under shock",
+   "total EaR 5.2% of portfolio >= 5%"
+  ],
+  "llm_disagreement": false,
+  "llm_level": null
+ },
+ "playbook": {
+  "level": "L3",
+  "actions": [
+   "urgent credit review meeting with management",
+   "raise monitoring frequency",
+   "request additional collateral",
+   "suspend undrawn availability",
+   "trigger special-inspection clause",
+   "escalate to Head of Risk"
+  ],
+  "narrative": "[L3] Critical: Rosewood Chemicals Trading. Evidence [1]: \"Rosewood Chemicals Trading, a key feedstock supplier, receives a notice of default from bondholders after missing a coupon payment.\" Modelled total exposure at risk HK$73.6m (5.2% of portfolio net exposure); minimum post-shock covenant headroom -18.7%. Proposed (recommend-only, needs human approval): urgent credit review meeting with management; raise monitoring frequency; request additional collateral; suspend undrawn availability; trigger special-inspection clause; escalate to Head of Risk.",
+  "citations": [
+   1
+  ],
+  "narrative_source": "template"
+ },
+ "notification": {
+  "event_id": "E19",
+  "level": "L3",
+  "recipient": "Head of Risk",
+  "pushed_at": "2026-11-13",
+  "sla": "immediate push",
+  "narrative": "[L3] Critical: Rosewood Chemicals Trading. Evidence [1]: \"Rosewood Chemicals Trading, a key feedstock supplier, receives a notice of default from bondholders after missing a coupon payment.\" Modelled total exposure at risk HK$73.6m (5.2% of portfolio net exposure); minimum post-shock covenant headroom -18.7%. Proposed (recommend-only, needs human approval): urgent credit review meeting with management; raise monitoring frequency; request additional collateral; suspend undrawn availability; trigger special-inspection clause; escalate to Head of Risk.",
+  "actions": [
+   "urgent credit review meeting with management",
+   "raise monitoring frequency",
+   "request additional collateral",
+   "suspend undrawn availability",
+   "trigger special-inspection clause",
+   "escalate to Head of Risk"
+  ]
+ },
+ "decision": {
+  "decision": "approve",
+  "simulated": true
+ },
+ "flags": [],
+ "latency_s": 0.054,
+ "llm_tokens_in": 199
+}

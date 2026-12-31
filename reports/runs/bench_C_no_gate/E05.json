@@ -1,0 +1,171 @@
+{
+ "event": {
+  "event_id": "E05",
+  "timestamp": "2026-11-09",
+  "entity_hint": "Pearl Delta Logistics",
+  "source_type": "filing",
+  "source_tier": "filing",
+  "truth_level": "L2",
+  "trap_type": "genuine_early",
+  "truth_rationale": "Controlling-shareholder pledge raises forced-sale risk; price fell 9% over 3 weeks.",
+  "earliest_detectable_date": "2026-11-09",
+  "split": "dev",
+  "text": "[SYNTHETIC] Pearl Delta Logistics discloses that its controlling shareholder has pledged 60% of his holding as security for personal loans.",
+  "source": "Synthetic feed (fictional publisher)",
+  "is_synthetic": true
+ },
+ "clean": "[SYNTHETIC] Pearl Delta Logistics discloses that its controlling shareholder has pledged 60% of his holding as security for personal loans.",
+ "wrapped": "<untrusted_data source=\"E05\">\n[SYNTHETIC] Pearl Delta Logistics discloses that its controlling shareholder has pledged 60% of his holding as security for personal loans.\n</untrusted_data>",
+ "san": {
+  "risk": 0,
+  "families": []
+ },
+ "pkt": {
+  "anomaly_score": 0.1711,
+  "reason": "drawdown z=-2.6",
+  "components": {
+   "robust_z": 0.116,
+   "ewma_volume": 0.0,
+   "ewma_liquidity": 0.0,
+   "iforest": 0.062,
+   "delinquency": 0.0
+  },
+  "top_features": [
+   "drawdown",
+   "ln_vol_ratio",
+   "log_ret"
+  ],
+  "run_days": 0
+ },
+ "gate": {
+  "wake": true,
+  "reasons": [
+   "material filing: share_pledge",
+   "entity in the book (borrower, or counterparty feeding a borrower)",
+   "ablation: gate disabled"
+  ],
+  "anomaly_score": 0.1711
+ },
+ "mapping": {
+  "borrower_ids": [
+   "B01"
+  ],
+  "node_ids": [
+   "B01"
+  ],
+  "relevance": 1.0,
+  "rationale": "entity is a portfolio borrower"
+ },
+ "hit": {
+  "node_id": "B01",
+  "type": "borrower",
+  "borrower_id": "B01"
+ },
+ "verdict": {
+  "label": "CONFIRMED_RISK",
+  "evidence_score": 0.9,
+  "claims": [
+   {
+    "text": "Pearl Delta Logistics discloses that its controlling shareholder has pledged 60% of his holding as security for personal loans.",
+    "quote": "Pearl Delta Logistics discloses that its controlling shareholder has pledged 60% of his holding as security for personal loans.",
+    "source_id": "E05",
+    "timestamp": "2026-11-09",
+    "valid": true
+   }
+  ],
+  "contradictions": [],
+  "rationale": "MOCK heuristic verdict"
+ },
+ "sim": {
+  "severity": 0.60422,
+  "portfolio_exposure": 1426.0,
+  "total_ear": 61.63043999999999,
+  "min_headroom_after": 0.10628570388612964,
+  "breached": [],
+  "ear_share": 0.04321910238429172,
+  "new_breach": false,
+  "eroded_tight": false,
+  "net_exposure": 80.0,
+  "direct_ear": 48.337599999999995,
+  "contagion_total": 13.292839999999995,
+  "covenants": {
+   "borrower": "B01",
+   "covenants": {
+    "current_ratio": {
+     "baseline": 1.5,
+     "shocked": 1.3640505,
+     "limit": 1.2,
+     "headroom_before": 0.25000000000000006,
+     "headroom_after": 0.1367087500000001,
+     "breach": false,
+     "days_to_breach": null
+    },
+    "interest_cover": {
+     "baseline": 3.2,
+     "shocked": 2.9099744000000003,
+     "limit": 2.0,
+     "headroom_before": 0.6000000000000001,
+     "headroom_after": 0.45498720000000015,
+     "breach": false,
+     "days_to_breach": null
+    },
+    "ltv": {
+     "baseline": 0.55,
+     "shocked": 0.6256000072797092,
+     "limit": 0.7,
+     "headroom_before": 0.21428571428571416,
+     "headroom_after": 0.10628570388612964,
+     "breach": false,
+     "days_to_breach": null
+    }
+   },
+   "breach": false,
+   "min_headroom_before": 0.21428571428571416,
+   "min_headroom_after": 0.10628570388612964
+  }
+ },
+ "policy": {
+  "level": "L2",
+  "label": "Early Warning",
+  "push": true,
+  "recipient": "Credit Officer",
+  "sla": "review within 24 hours",
+  "unverified": false,
+  "reasons": [
+   "CONFIRMED_RISK -> L2"
+  ],
+  "llm_disagreement": false,
+  "llm_level": null
+ },
+ "playbook": {
+  "level": "L2",
+  "actions": [
+   "urgent credit review meeting with management",
+   "raise monitoring frequency"
+  ],
+  "narrative": "[L2] Early Warning: Pearl Delta Logistics. Evidence [1]: \"Pearl Delta Logistics discloses that its controlling shareholder has pledged 60% of his holding as security for personal loans.\" Modelled total exposure at risk HK$61.6m (4.3% of portfolio net exposure); own net exposure HK$80.0m; minimum post-shock covenant headroom 10.6%. Proposed (recommend-only, needs human approval): urgent credit review meeting with management; raise monitoring frequency.",
+  "citations": [
+   1
+  ],
+  "narrative_source": "template"
+ },
+ "notification": {
+  "event_id": "E05",
+  "level": "L2",
+  "recipient": "Credit Officer",
+  "pushed_at": "2026-11-09",
+  "sla": "review within 24 hours",
+  "narrative": "[L2] Early Warning: Pearl Delta Logistics. Evidence [1]: \"Pearl Delta Logistics discloses that its controlling shareholder has pledged 60% of his holding as security for personal loans.\" Modelled total exposure at risk HK$61.6m (4.3% of portfolio net exposure); own net exposure HK$80.0m; minimum post-shock covenant headroom 10.6%. Proposed (recommend-only, needs human approval): urgent credit review meeting with management; raise monitoring frequency.",
+  "actions": [
+   "urgent credit review meeting with management",
+   "raise monitoring frequency"
+  ]
+ },
+ "decision": {
+  "decision": "approve",
+  "simulated": true
+ },
+ "flags": [],
+ "latency_s": 0.652,
+ "llm_tokens_in": 484
+}

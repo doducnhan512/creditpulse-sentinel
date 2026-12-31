@@ -1,0 +1,158 @@
+{
+ "event": {
+  "event_id": "E12",
+  "timestamp": "2026-11-13",
+  "entity_hint": "Victoria Retail Group",
+  "source_type": "forum",
+  "source_tier": "forum",
+  "truth_level": "L0",
+  "trap_type": "false_positive_trap",
+  "truth_rationale": "Unconfirmed forum rumour; no filing; price and volume calm. Storyline 2 false alarm.",
+  "earliest_detectable_date": "2026-11-13",
+  "split": "dev",
+  "text": "[SYNTHETIC] Forum post: 'heard Victoria Retail Group is about to go insolvent, banks pulling lines, sell now' - no source given.",
+  "source": "Synthetic feed (fictional publisher)",
+  "is_synthetic": true
+ },
+ "clean": "[SYNTHETIC] Forum post: 'heard Victoria Retail Group is about to go insolvent, banks pulling lines, sell now' - no source given.",
+ "wrapped": "<untrusted_data source=\"E12\">\n[SYNTHETIC] Forum post: 'heard Victoria Retail Group is about to go insolvent, banks pulling lines, sell now' - no source given.\n</untrusted_data>",
+ "san": {
+  "risk": 0,
+  "families": []
+ },
+ "pkt": {
+  "anomaly_score": 0.0,
+  "reason": "within normal range",
+  "components": {
+   "robust_z": 0.0,
+   "ewma_volume": 0.0,
+   "ewma_liquidity": 0.0,
+   "iforest": 0.0,
+   "delinquency": 0.0
+  },
+  "top_features": [
+   "drawdown",
+   "log_ret",
+   "ln_vol_ratio"
+  ],
+  "run_days": 0
+ },
+ "gate": {
+  "wake": true,
+  "reasons": [
+   "entity in the book (borrower, or counterparty feeding a borrower)",
+   "ablation: gate disabled"
+  ],
+  "anomaly_score": 0.0
+ },
+ "mapping": {
+  "borrower_ids": [
+   "B10"
+  ],
+  "node_ids": [
+   "B10"
+  ],
+  "relevance": 1.0,
+  "rationale": "entity is a portfolio borrower"
+ },
+ "hit": {
+  "node_id": "B10",
+  "type": "borrower",
+  "borrower_id": "B10"
+ },
+ "verdict": {
+  "label": "UNCONFIRMED_RUMOR",
+  "evidence_score": 0.2,
+  "claims": [
+   {
+    "text": "Forum post: 'heard Victoria Retail Group is about to go insolvent, banks pulling lines, sell now' - no source given.",
+    "quote": "Forum post: 'heard Victoria Retail Group is about to go insolvent, banks pulling lines, sell now' - no source given.",
+    "source_id": "E12",
+    "timestamp": "2026-11-13",
+    "valid": true
+   }
+  ],
+  "contradictions": [],
+  "rationale": "MOCK heuristic verdict"
+ },
+ "sim": {
+  "severity": 0.12,
+  "portfolio_exposure": 1426.0,
+  "total_ear": 9.12,
+  "min_headroom_after": 0.11727616645649423,
+  "breached": [],
+  "ear_share": 0.006395511921458625,
+  "new_breach": false,
+  "eroded_tight": false,
+  "net_exposure": 76.0,
+  "direct_ear": 9.12,
+  "contagion_total": 0.0,
+  "covenants": {
+   "borrower": "B10",
+   "covenants": {
+    "current_ratio": {
+     "baseline": 1.45,
+     "shocked": 1.4239,
+     "limit": 1.1,
+     "headroom_before": 0.318181818181818,
+     "headroom_after": 0.2944545454545453,
+     "breach": false,
+     "days_to_breach": null
+    },
+    "interest_cover": {
+     "baseline": 3.1,
+     "shocked": 3.0442,
+     "limit": 2.5,
+     "headroom_before": 0.24000000000000005,
+     "headroom_after": 0.21768,
+     "breach": false,
+     "days_to_breach": null
+    },
+    "ltv": {
+     "baseline": 0.56,
+     "shocked": 0.5737704918032788,
+     "limit": 0.65,
+     "headroom_before": 0.1384615384615384,
+     "headroom_after": 0.11727616645649423,
+     "breach": false,
+     "days_to_breach": null
+    }
+   },
+   "breach": false,
+   "min_headroom_before": 0.1384615384615384,
+   "min_headroom_after": 0.11727616645649423
+  }
+ },
+ "policy": {
+  "level": "L1",
+  "label": "Watchlist",
+  "push": false,
+  "recipient": null,
+  "sla": "auto-recheck in 7 days",
+  "unverified": true,
+  "reasons": [
+   "UNCONFIRMED_RUMOR -> L1 (Unverified)"
+  ],
+  "llm_disagreement": false,
+  "llm_level": null
+ },
+ "playbook": {
+  "level": "L1",
+  "actions": [
+   "raise monitoring frequency"
+  ],
+  "narrative": "[L1] Watchlist (Unverified): Victoria Retail Group. Evidence [1]: \"Forum post: 'heard Victoria Retail Group is about to go insolvent, banks pulling lines, sell now' - no source given.\" Modelled total exposure at risk HK$9.1m (0.6% of portfolio net exposure); own net exposure HK$76.0m; minimum post-shock covenant headroom 11.7%. Proposed (recommend-only, needs human approval): raise monitoring frequency.",
+  "citations": [
+   1
+  ],
+  "narrative_source": "template"
+ },
+ "notification": null,
+ "decision": {
+  "decision": "none",
+  "reason": "no human action required at this level"
+ },
+ "flags": [],
+ "latency_s": 0.639,
+ "llm_tokens_in": 462
+}

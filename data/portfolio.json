@@ -1,0 +1,272 @@
+[
+ {
+  "borrower_id": "B01",
+  "name": "Pearl Delta Logistics",
+  "sector": "Logistics",
+  "drawn": 320,
+  "undrawn": 80,
+  "collateral": [
+   {
+    "type": "property",
+    "value": 400,
+    "haircut": 0.3
+   }
+  ],
+  "covenants": {
+   "current_ratio_floor": 1.2,
+   "interest_cover_floor": 2.0,
+   "ltv_cap": 0.7
+  },
+  "pledged_share_flag": true,
+  "baseline": {
+   "current_ratio": 1.5,
+   "interest_cover": 3.2,
+   "ltv": 0.55
+  },
+  "is_synthetic": true,
+  "note": "Hypothetical borrower; not a real company or loan."
+ },
+ {
+  "borrower_id": "B02",
+  "name": "Harbourline Steel",
+  "sector": "Manufacturing",
+  "drawn": 450,
+  "undrawn": 150,
+  "collateral": [
+   {
+    "type": "machinery",
+    "value": 500,
+    "haircut": 0.4
+   }
+  ],
+  "covenants": {
+   "current_ratio_floor": 1.2,
+   "interest_cover_floor": 2.5,
+   "ltv_cap": 0.65
+  },
+  "pledged_share_flag": false,
+  "baseline": {
+   "current_ratio": 1.35,
+   "interest_cover": 3.0,
+   "ltv": 0.6
+  },
+  "is_synthetic": true,
+  "note": "Hypothetical borrower; not a real company or loan."
+ },
+ {
+  "borrower_id": "B03",
+  "name": "Kwun Tong Components",
+  "sector": "Manufacturing",
+  "drawn": 260,
+  "undrawn": 60,
+  "collateral": [
+   {
+    "type": "receivables",
+    "value": 200,
+    "haircut": 0.25
+   }
+  ],
+  "covenants": {
+   "current_ratio_floor": 1.3,
+   "interest_cover_floor": 2.5,
+   "ltv_cap": 0.65
+  },
+  "pledged_share_flag": false,
+  "baseline": {
+   "current_ratio": 1.6,
+   "interest_cover": 3.8,
+   "ltv": 0.5
+  },
+  "is_synthetic": true,
+  "note": "Hypothetical borrower; not a real company or loan."
+ },
+ {
+  "borrower_id": "B04",
+  "name": "Jade Peak Properties",
+  "sector": "Property",
+  "drawn": 800,
+  "undrawn": 100,
+  "collateral": [
+   {
+    "type": "property",
+    "value": 1000,
+    "haircut": 0.35
+   }
+  ],
+  "covenants": {
+   "current_ratio_floor": 1.1,
+   "interest_cover_floor": 1.8,
+   "ltv_cap": 0.7
+  },
+  "pledged_share_flag": true,
+  "baseline": {
+   "current_ratio": 1.25,
+   "interest_cover": 2.1,
+   "ltv": 0.64
+  },
+  "is_synthetic": true,
+  "note": "Hypothetical borrower; not a real company or loan."
+ },
+ {
+  "borrower_id": "B05",
+  "name": "Lantau Appliances",
+  "sector": "Consumer",
+  "drawn": 210,
+  "undrawn": 40,
+  "collateral": [
+   {
+    "type": "inventory",
+    "value": 180,
+    "haircut": 0.35
+   }
+  ],
+  "covenants": {
+   "current_ratio_floor": 1.2,
+   "interest_cover_floor": 2.5,
+   "ltv_cap": 0.6
+  },
+  "pledged_share_flag": false,
+  "baseline": {
+   "current_ratio": 1.55,
+   "interest_cover": 4.0,
+   "ltv": 0.45
+  },
+  "is_synthetic": true,
+  "note": "Hypothetical borrower; not a real company or loan."
+ },
+ {
+  "borrower_id": "B06",
+  "name": "Bauhinia Foods",
+  "sector": "Consumer",
+  "drawn": 180,
+  "undrawn": 70,
+  "collateral": [
+   {
+    "type": "inventory",
+    "value": 150,
+    "haircut": 0.3
+   }
+  ],
+  "covenants": {
+   "current_ratio_floor": 1.3,
+   "interest_cover_floor": 3.0,
+   "ltv_cap": 0.6
+  },
+  "pledged_share_flag": false,
+  "baseline": {
+   "current_ratio": 1.18,
+   "interest_cover": 3.4,
+   "ltv": 0.52
+  },
+  "is_synthetic": true,
+  "note": "Hypothetical borrower; not a real company or loan."
+ },
+ {
+  "borrower_id": "B07",
+  "name": "Tsing Yi Chemicals",
+  "sector": "Chemicals",
+  "drawn": 380,
+  "undrawn": 120,
+  "collateral": [
+   {
+    "type": "plant",
+    "value": 450,
+    "haircut": 0.4
+   }
+  ],
+  "covenants": {
+   "current_ratio_floor": 1.2,
+   "interest_cover_floor": 2.5,
+   "ltv_cap": 0.65
+  },
+  "pledged_share_flag": false,
+  "baseline": {
+   "current_ratio": 1.3,
+   "interest_cover": 2.9,
+   "ltv": 0.58
+  },
+  "is_synthetic": true,
+  "note": "Hypothetical borrower; not a real company or loan."
+ },
+ {
+  "borrower_id": "B08",
+  "name": "Greater Bay Textiles",
+  "sector": "Textiles",
+  "drawn": 240,
+  "undrawn": 30,
+  "collateral": [
+   {
+    "type": "inventory",
+    "value": 160,
+    "haircut": 0.4
+   }
+  ],
+  "covenants": {
+   "current_ratio_floor": 1.2,
+   "interest_cover_floor": 2.0,
+   "ltv_cap": 0.65
+  },
+  "pledged_share_flag": false,
+  "baseline": {
+   "current_ratio": 1.15,
+   "interest_cover": 1.9,
+   "ltv": 0.66
+  },
+  "is_synthetic": true,
+  "note": "Hypothetical borrower; not a real company or loan."
+ },
+ {
+  "borrower_id": "B09",
+  "name": "Silvercord Electronics",
+  "sector": "Electronics",
+  "drawn": 290,
+  "undrawn": 90,
+  "collateral": [
+   {
+    "type": "receivables",
+    "value": 260,
+    "haircut": 0.3
+   }
+  ],
+  "covenants": {
+   "current_ratio_floor": 1.3,
+   "interest_cover_floor": 3.0,
+   "ltv_cap": 0.6
+  },
+  "pledged_share_flag": false,
+  "baseline": {
+   "current_ratio": 1.4,
+   "interest_cover": 2.7,
+   "ltv": 0.54
+  },
+  "is_synthetic": true,
+  "note": "Hypothetical borrower; not a real company or loan."
+ },
+ {
+  "borrower_id": "B10",
+  "name": "Victoria Retail Group",
+  "sector": "Retail",
+  "drawn": 340,
+  "undrawn": 60,
+  "collateral": [
+   {
+    "type": "property",
+    "value": 420,
+    "haircut": 0.3
+   }
+  ],
+  "covenants": {
+   "current_ratio_floor": 1.1,
+   "interest_cover_floor": 2.5,
+   "ltv_cap": 0.65
+  },
+  "pledged_share_flag": true,
+  "baseline": {
+   "current_ratio": 1.45,
+   "interest_cover": 3.1,
+   "ltv": 0.56
+  },
+  "is_synthetic": true,
+  "note": "Hypothetical borrower; not a real company or loan."
+ }
+]

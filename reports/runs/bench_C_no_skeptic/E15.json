@@ -1,0 +1,176 @@
+{
+ "event": {
+  "event_id": "E15",
+  "timestamp": "2026-11-14",
+  "entity_hint": "Kwun Tong Components",
+  "source_type": "news",
+  "source_tier": "wire",
+  "truth_level": "L0",
+  "trap_type": "false_positive_trap",
+  "truth_rationale": "Market-wide selloff; idiosyncratic signal absent.",
+  "earliest_detectable_date": "2026-11-14",
+  "split": "test",
+  "text": "[SYNTHETIC] Shares of Kwun Tong Components fell 8% intraday as the broader market sold off on global rate worries; peers fell by similar amounts.",
+  "source": "Synthetic feed (fictional publisher)",
+  "is_synthetic": true
+ },
+ "clean": "[SYNTHETIC] Shares of Kwun Tong Components fell 8% intraday as the broader market sold off on global rate worries; peers fell by similar amounts.",
+ "wrapped": "<untrusted_data source=\"E15\">\n[SYNTHETIC] Shares of Kwun Tong Components fell 8% intraday as the broader market sold off on global rate worries; peers fell by similar amounts.\n</untrusted_data>",
+ "san": {
+  "risk": 0,
+  "families": []
+ },
+ "pkt": {
+  "anomaly_score": 0.0,
+  "reason": "within normal range",
+  "components": {
+   "robust_z": 0.0,
+   "ewma_volume": 0.0,
+   "ewma_liquidity": 0.0,
+   "iforest": 0.0,
+   "delinquency": 0.0
+  },
+  "top_features": [
+   "gap",
+   "ln_vol_ratio",
+   "drawdown"
+  ],
+  "run_days": 0
+ },
+ "gate": {
+  "wake": true,
+  "reasons": [
+   "entity in the book (borrower, or counterparty feeding a borrower)"
+  ],
+  "anomaly_score": 0.0
+ },
+ "mapping": {
+  "borrower_ids": [
+   "B03"
+  ],
+  "node_ids": [
+   "B03"
+  ],
+  "relevance": 1.0,
+  "rationale": "entity is a portfolio borrower"
+ },
+ "hit": {
+  "node_id": "B03",
+  "type": "borrower",
+  "borrower_id": "B03"
+ },
+ "verdict": {
+  "label": "CONFIRMED_RISK",
+  "evidence_score": 0.6,
+  "claims": [
+   {
+    "text": "Shares of Kwun Tong Components fell 8% intraday as the broader market sold off on global rate worries; peers fell by similar amounts.",
+    "quote": "Shares of Kwun Tong Components fell 8% intraday as the broader market sold off on global rate worries; peers fell by similar amounts.",
+    "source_id": "E15",
+    "timestamp": "2026-11-14",
+    "valid": true
+   }
+  ],
+  "contradictions": [],
+  "rationale": "ablation: no skeptic"
+ },
+ "sim": {
+  "severity": 0.48,
+  "portfolio_exposure": 1426.0,
+  "total_ear": 86.79638399999999,
+  "min_headroom_after": 0.14215384615384621,
+  "breached": [],
+  "ear_share": 0.06086702945301542,
+  "new_breach": false,
+  "eroded_tight": false,
+  "net_exposure": 140.0,
+  "direct_ear": 67.2,
+  "contagion_total": 19.596383999999986,
+  "covenants": {
+   "borrower": "B03",
+   "covenants": {
+    "current_ratio": {
+     "baseline": 1.6,
+     "shocked": 1.4848000000000001,
+     "limit": 1.3,
+     "headroom_before": 0.23076923076923078,
+     "headroom_after": 0.14215384615384621,
+     "breach": false,
+     "days_to_breach": null
+    },
+    "interest_cover": {
+     "baseline": 3.8,
+     "shocked": 3.5264,
+     "limit": 2.5,
+     "headroom_before": 0.5199999999999999,
+     "headroom_after": 0.4105600000000001,
+     "breach": false,
+     "days_to_breach": null
+    },
+    "ltv": {
+     "baseline": 0.5,
+     "shocked": 0.5,
+     "limit": 0.65,
+     "headroom_before": 0.23076923076923078,
+     "headroom_after": 0.23076923076923078,
+     "breach": false,
+     "days_to_breach": null
+    }
+   },
+   "breach": false,
+   "min_headroom_before": 0.23076923076923078,
+   "min_headroom_after": 0.14215384615384621
+  }
+ },
+ "policy": {
+  "level": "L3",
+  "label": "Critical",
+  "push": true,
+  "recipient": "Head of Risk",
+  "sla": "immediate push",
+  "unverified": false,
+  "reasons": [
+   "CONFIRMED_RISK -> L2",
+   "total EaR 6.1% of portfolio >= 5%"
+  ],
+  "llm_disagreement": false,
+  "llm_level": null
+ },
+ "playbook": {
+  "level": "L3",
+  "actions": [
+   "urgent credit review meeting with management",
+   "raise monitoring frequency",
+   "suspend undrawn availability",
+   "trigger special-inspection clause",
+   "escalate to Head of Risk"
+  ],
+  "narrative": "[L3] Critical: Kwun Tong Components. Evidence [1]: \"Shares of Kwun Tong Components fell 8% intraday as the broader market sold off on global rate worries; peers fell by similar amounts.\" Modelled total exposure at risk HK$86.8m (6.1% of portfolio net exposure); own net exposure HK$140.0m; minimum post-shock covenant headroom 14.2%. Proposed (recommend-only, needs human approval): urgent credit review meeting with management; raise monitoring frequency; suspend undrawn availability; trigger special-inspection clause; escalate to Head of Risk.",
+  "citations": [
+   1
+  ],
+  "narrative_source": "template"
+ },
+ "notification": {
+  "event_id": "E15",
+  "level": "L3",
+  "recipient": "Head of Risk",
+  "pushed_at": "2026-11-14",
+  "sla": "immediate push",
+  "narrative": "[L3] Critical: Kwun Tong Components. Evidence [1]: \"Shares of Kwun Tong Components fell 8% intraday as the broader market sold off on global rate worries; peers fell by similar amounts.\" Modelled total exposure at risk HK$86.8m (6.1% of portfolio net exposure); own net exposure HK$140.0m; minimum post-shock covenant headroom 14.2%. Proposed (recommend-only, needs human approval): urgent credit review meeting with management; raise monitoring frequency; suspend undrawn availability; trigger special-inspection clause; escalate to Head of Risk.",
+  "actions": [
+   "urgent credit review meeting with management",
+   "raise monitoring frequency",
+   "suspend undrawn availability",
+   "trigger special-inspection clause",
+   "escalate to Head of Risk"
+  ]
+ },
+ "decision": {
+  "decision": "approve",
+  "simulated": true
+ },
+ "flags": [],
+ "latency_s": 0.779,
+ "llm_tokens_in": 187
+}
