@@ -23,11 +23,16 @@ ET.register_namespace("a", A[1:-1])
 ET.register_namespace("r", R[1:-1])
 
 
-def add_fade(root):
+def add_transition(root, slide_number):
     if root.find(P + "transition") is not None:
         return
     transition = ET.Element(P + "transition", {"spd": "med", "advClick": "1"})
-    ET.SubElement(transition, P + "fade")
+    if slide_number in (3, 7):
+        ET.SubElement(transition, P + "wipe", {"dir": "r"})
+    elif slide_number == 9:
+        ET.SubElement(transition, P + "push", {"dir": "l"})
+    else:
+        ET.SubElement(transition, P + "fade")
     insert_at = next((i for i, child in enumerate(root)
                       if child.tag in (P + "timing", P + "extLst")), len(root))
     root.insert(insert_at, transition)
@@ -125,9 +130,10 @@ def transform(path, font_dir):
                 if name in font_bytes:
                     continue
                 data = source.read(name)
-                if SLIDE.fullmatch(name):
+                slide_match = SLIDE.fullmatch(name)
+                if slide_match:
                     root = ET.fromstring(data)
-                    add_fade(root)
+                    add_transition(root, int(re.search(r"slide(\d+)\.xml$", name).group(1)))
                     set_title_font(root)
                     data = ET.tostring(root, encoding="utf-8", xml_declaration=True)
                 elif name == "ppt/presentation.xml":

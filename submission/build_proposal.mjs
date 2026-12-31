@@ -7,7 +7,7 @@ const skillDir = "C:/Users/nhan/.codex/plugins/cache/openai-primary-runtime/pres
 const workspaceDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const outputDir = path.join(workspaceDir, "submission");
 const buildDir = path.join(workspaceDir, ".presentation-build");
-const finalPath = path.join(outputDir, "CreditPulse_Sentinel_Proposal_TeamDTA_Final_v2.pptx");
+const finalPath = path.join(outputDir, "CreditPulse_Sentinel_Proposal_TeamDTA_Final_v4.pptx");
 const draftPath = path.join(buildDir, "candidate.pptx");
 const fontPolicy = { basis: "user_request", families: ["Open Sans", "Poppins Semi-Bold"],
   requestQuote: "làm ppt giống style phông chữ và cách chuyển động, cảnh như này.",
@@ -264,38 +264,47 @@ function base(title, kicker = "CREDITPULSE SENTINEL") {
   text(s,"Social value",90,428,180,22,14,C.cyan,{bold:true});
   text(s,"Earlier, more consistent review; keep analysts in control and avoid automated credit decisions.",90,456,650,52,14,"#E2EBF4",{valign:"top"});
   rect(s,824,171,392,380,C.pale,{});
-  text(s,"Prototype delivery",850,194,330,30,18,C.navy,{bold:true});
-  const roles=["Workflow and product design","Agent / tools / safety engineering","Synthetic evaluation and documentation"];
-  roles.forEach((v,i)=>bullet(s,v,850,244+i*48,336,C.ink));
-  rect(s,850,402,338,1,C.line);
-  text(s,"Scale-up prerequisites",850,419,320,24,13,C.blue,{bold:true});
-  text(s,"Authorised data, named reviewers, security review and measured pilot results.",850,451,320,68,13,C.muted,{valign:"top"});
+  text(s,"Scale-up gates",850,194,330,30,18,C.navy,{bold:true});
+  const gates=["Authorised portfolio data","Named risk reviewers","Security review","Measured pilot evidence"];
+  gates.forEach((v,i)=>bullet(s,v,850,242+i*45,336,C.ink));
+  rect(s,850,432,338,1,C.line);
+  text(s,"Human review stays accountable.",850,453,320,42,13,C.blue,{bold:true,valign:"top"});
   text(s,"Business model and savings are hypotheses; validate with pilot users before scale-up.",64,574,1120,20,11,C.muted);
   text(s,"CreditPulse Sentinel  |  Finance & Business  |  Human-in-the-loop prototype",64,604,1120,26,14,C.navy,{bold:true});
   s.speakerNotes.text = ["Close with a controlled evaluation and a clear business model hypothesis.",
     "The paid-pilot and subscription path is a proposal, not validated demand or revenue.",
-    "Add the entrant's verified name and team roster to the submission email or the final entry materials."];
+    "Scale-up requires authorised portfolio data, accountable reviewers, governance review and measured pilot evidence."];
 }
 
 // 9. Verified participant details supplied with this revision request.
 {
   const s = base("Team and competition details", "HONG KONG AI AGENT CHALLENGE");
-  text(s, "Assigned Challenge entry", 64, 167, 1100, 34, 19, C.navy, { bold: true });
+  text(s, "Submission identity", 64, 167, 1100, 34, 19, C.navy, { bold: true });
   const fields = [
-    ["PARTICIPANT REFERENCE NUMBER", "AC-BF-1060"],
-    ["TEAM NAME", "DTA"],
-    ["COMPETITION TRACK", "Business & Finance", "Assigned Challenge"],
+    ["PARTICIPANT REFERENCE", "AC-BF-1060", 22],
+    ["TEAM NAME", "DTA", 30],
+    ["TEAM SIZE", "1 member", 22],
+    ["ASSIGNED CHALLENGE TRACK", "Business &\nFinance", 20],
   ];
   fields.forEach((item, i) => {
-    const x = 64 + i * 384;
-    rect(s, x, 230, 356, 236, C.pale, {});
-    rect(s, x, 230, 356, 7, i === 2 ? C.cyan : C.blue, {});
-    text(s, item[0], x + 22, 263, 312, 26, 10, C.blue, { bold: true });
-    if (item[2]) text(s, item[2], x + 22, 321, 312, 28, 15, C.muted, { bold: true });
-    text(s, item[1], x + 22, item[2] ? 361 : 326, 312, 64, item[2] ? 22 : 28, C.navy, { bold: true });
+    const x = 64 + i * 294;
+    rect(s, x, 218, 270, 218, C.pale, {});
+    rect(s, x, 218, 270, 6, i === 3 ? C.cyan : C.blue, {});
+    text(s, item[0], x + 20, 248, 230, 30, 10, C.blue, { bold: true, valign: "top" });
+    text(s, item[1], x + 20, 300, 230, 82, item[2], C.navy, { bold: true, valign: "top" });
   });
-  text(s, "Participant details were copied from the team information supplied for this entry.", 64, 520, 1110, 28, 13, C.muted);
-  s.speakerNotes.text = ["The supplied participant details list reference AC-BF-1060, team name DTA and the Assigned Challenge track Business & Finance."];
+  rect(s, 64, 470, 1152, 132, C.paleBlue, {});
+  rect(s, 64, 470, 8, 132, C.blue, {});
+  rect(s, 92, 505, 62, 62, C.navy, {});
+  text(s, "ĐN", 92, 506, 62, 60, 19, C.white, { bold: true, align: "center" });
+  text(s, "SOLE TEAM MEMBER & PROJECT LEAD", 178, 488, 440, 20, 10, C.blue, { bold: true });
+  text(s, "Đỗ Đức Nhẫn", 178, 516, 450, 42, 27, C.navy, { bold: true });
+  rect(s, 650, 492, 1, 88, "#AFC7E3");
+  text(s, "CORE RESPONSIBILITIES", 684, 489, 470, 20, 10, C.blue, { bold: true });
+  text(s, "Product design · Agent and safety implementation · Testing and demonstration", 684, 518, 480, 58, 15, C.navy, { bold: true, valign: "top" });
+  s.speakerNotes.text = ["Team DTA has one member: Đỗ Đức Nhẫn, project lead.",
+    "His core responsibilities cover product design, agent and safety implementation, testing and demonstration.",
+    "The participant reference is AC-BF-1060 and the assigned track is Business & Finance."];
 }
 
 // 10. Close with a restrained thank-you slide in the same brand system.
@@ -310,7 +319,7 @@ function base(title, kicker = "CREDITPULSE SENTINEL") {
   text(s, "Thank you", 64, 218, 860, 92, 52, C.white, { bold: true, display: true, valign: "top", name: "Title" });
   text(s, "感谢聆听", 68, 326, 520, 48, 25, C.cyan, { bold: true });
   rect(s, 68, 418, 520, 1, "#47617A");
-  text(s, "Team DTA", 68, 449, 420, 30, 17, C.white, { bold: true });
+  text(s, "Đỗ Đức Nhẫn  |  Team DTA", 68, 449, 500, 30, 17, C.white, { bold: true });
   text(s, "Participant reference AC-BF-1060", 68, 487, 520, 26, 14, "#D8E7F8");
   text(s, "Business & Finance", 68, 521, 520, 26, 14, "#D8E7F8");
   text(s, "SYNTHETIC DATA, MOCK AGENTS, HUMAN REVIEW", 68, 635, 700, 20, 10, "#B7C9DE", { bold: true });
@@ -352,6 +361,6 @@ const validation = await finalizePresentation({
   requiredNativeTableOwnerSlides: [],
   fontPolicy,
   verifyArtifactToolImport: true,
-  receiptPath: path.join(buildDir, "validation-31Dec2026-teamdta-flat-10slides.json"),
+  receiptPath: path.join(buildDir, "validation-31Dec2026-teamdta-flat-v4-10slides.json"),
 });
 console.log(JSON.stringify(validation, null, 2));
