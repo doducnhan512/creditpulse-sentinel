@@ -15,7 +15,6 @@ CT = "{http://schemas.openxmlformats.org/package/2006/content-types}"
 SLIDE = re.compile(r"ppt/slides/slide\d+\.xml$")
 FONTS = [
     ("font19.fntdata", "Poppins Semi-Bold", "00000700000000000000", "rIdCreditPulsePoppins"),
-    ("font20.fntdata", "Open Sans Bold", "00000000000000000000", "rIdCreditPulseOpenSansBold"),
     ("font21.fntdata", "Open Sans", "00000000000000000000", "rIdCreditPulseOpenSans"),
 ]
 
