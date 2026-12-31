@@ -7,7 +7,7 @@ const skillDir = "C:/Users/nhan/.codex/plugins/cache/openai-primary-runtime/pres
 const workspaceDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const outputDir = path.join(workspaceDir, "submission");
 const buildDir = path.join(workspaceDir, ".presentation-build");
-const finalPath = path.join(outputDir, "CreditPulse_Sentinel_Proposal_TeamDTA_Final_v4.pptx");
+const finalPath = path.join(outputDir, "CreditPulse_Sentinel_Proposal_TeamDTA_Final_v5.pptx");
 const draftPath = path.join(buildDir, "candidate.pptx");
 const fontPolicy = { basis: "user_request", families: ["Open Sans", "Poppins Semi-Bold"],
   requestQuote: "làm ppt giống style phông chữ và cách chuyển động, cảnh như này.",
@@ -297,12 +297,16 @@ function base(title, kicker = "CREDITPULSE SENTINEL") {
   rect(s, 64, 470, 8, 132, C.blue, {});
   rect(s, 92, 505, 62, 62, C.navy, {});
   text(s, "ĐN", 92, 506, 62, 60, 19, C.white, { bold: true, align: "center" });
-  text(s, "SOLE TEAM MEMBER & PROJECT LEAD", 178, 488, 440, 20, 10, C.blue, { bold: true });
-  text(s, "Đỗ Đức Nhẫn", 178, 516, 450, 42, 27, C.navy, { bold: true });
+  text(s, "SOLE TEAM MEMBER & PROJECT LEAD", 178, 483, 440, 20, 10, C.blue, { bold: true });
+  text(s, "FIRST NAME", 178, 512, 170, 18, 9, C.blue, { bold: true });
+  text(s, "Nhẫn", 178, 535, 170, 34, 22, C.navy, { bold: true });
+  rect(s, 370, 512, 1, 58, "#AFC7E3");
+  text(s, "LAST NAME", 390, 512, 220, 18, 9, C.blue, { bold: true });
+  text(s, "Đỗ Đức", 390, 535, 220, 34, 22, C.navy, { bold: true });
   rect(s, 650, 492, 1, 88, "#AFC7E3");
   text(s, "CORE RESPONSIBILITIES", 684, 489, 470, 20, 10, C.blue, { bold: true });
   text(s, "Product design · Agent and safety implementation · Testing and demonstration", 684, 518, 480, 58, 15, C.navy, { bold: true, valign: "top" });
-  s.speakerNotes.text = ["Team DTA has one member: Đỗ Đức Nhẫn, project lead.",
+  s.speakerNotes.text = ["Team DTA has one member and project lead. First name: Nhẫn. Last name: Đỗ Đức. Full name in Vietnamese order: Đỗ Đức Nhẫn.",
     "His core responsibilities cover product design, agent and safety implementation, testing and demonstration.",
     "The participant reference is AC-BF-1060 and the assigned track is Business & Finance."];
 }
@@ -361,6 +365,6 @@ const validation = await finalizePresentation({
   requiredNativeTableOwnerSlides: [],
   fontPolicy,
   verifyArtifactToolImport: true,
-  receiptPath: path.join(buildDir, "validation-31Dec2026-teamdta-flat-v4-10slides.json"),
+  receiptPath: path.join(buildDir, "validation-31Dec2026-teamdta-flat-v5-10slides.json"),
 });
 console.log(JSON.stringify(validation, null, 2));

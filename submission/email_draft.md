@@ -11,7 +11,7 @@ CreditPulse Sentinel is a post-lending monitoring prototype. The attached demo u
 
 Attachments:
 
-1. `CreditPulse_Sentinel_Proposal_TeamDTA_Final_v4.pptx`
+1. `CreditPulse_Sentinel_Proposal_TeamDTA_Final_v5.pptx`
 2. `CreditPulse_ControlRoom_Demo.mp4`
 
 Please confirm receipt when convenient.

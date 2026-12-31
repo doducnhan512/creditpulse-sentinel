@@ -11,7 +11,7 @@ The supplied Contestant Briefing Deck assigns 30 / 25 / 25 / 20 points to the fo
 
 ## Submission fit
 
-- Proposal: `CreditPulse_Sentinel_Proposal_TeamDTA_Final_v4.pptx`, 10 slides, editable PPTX, English primary copy with simplified-Chinese subtitles and verified DTA entrant details, under the briefing deck's 10-page / 10-MB limit. Typography uses embedded Poppins Semi-Bold for titles and Open Sans for body copy; all panels and accents use square geometry. Restrained wipe and push transitions add motion to the architecture, pilot and team slides.
+- Proposal: `CreditPulse_Sentinel_Proposal_TeamDTA_Final_v5.pptx`, 10 slides, editable PPTX, English primary copy with simplified-Chinese subtitles and verified DTA entrant details, under the briefing deck's 10-page / 10-MB limit. Typography uses embedded Poppins Semi-Bold for titles and Open Sans for body copy; all panels and accents use square geometry. Restrained wipe and push transitions add motion to the architecture, pilot and team slides.
 - Demo: MP4 video with English narration and bilingual captions, plus a Chinese SRT sidecar.
 - Technical support: runnable offline source, test suite, demo data, data disclosure, benchmark artifacts and build scripts.
 - The supplied team information identifies participant reference `AC-BF-1060`, team `DTA`, the `Business & Finance` assigned challenge track and sole member/project lead Đỗ Đức Nhẫn.
